@@ -385,6 +385,42 @@
     .ct-meta-chip:first-child { background: #e6f0fa; color: #0b3c70; }
     .ct-drawer-group { padding: 12px 10px 4px; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #94a3b8; display: flex; align-items: center; gap: 8px; }
     .ct-drawer-group::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #dbe5f1, transparent); }
+    /* ===== Sidebar (drawer) redesign ===== */
+    #sideDrawer { width: 86vw; max-width: 21rem; border-radius: 28px 0 0 28px; overflow: hidden; background: #f6f9fd; border-left: 0; }
+    .ct-drawer-head { padding: 22px 20px 56px !important; border-radius: 0 0 30px 0; position: relative; overflow: hidden; background: linear-gradient(150deg, #14589f 0%, #0b3c70 55%, #062140 100%); }
+    .ct-drawer-head::before { content: ""; position: absolute; right: -40px; top: -60px; width: 190px; height: 190px; border-radius: 999px; background: radial-gradient(rgba(229,142,38,.55), transparent 68%); }
+    .ct-drawer-head::after { content: ""; position: absolute; inset: 0; opacity: .35; background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.4px); background-size: 15px 15px;
+      -webkit-mask-image: linear-gradient(160deg, transparent 30%, #000); mask-image: linear-gradient(160deg, transparent 30%, #000); pointer-events: none; }
+    .ct-drawer-head > * { position: relative; z-index: 1; }
+    .ct-drawer-head > button[aria-label="Close"] { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.26); border-radius: 12px; backdrop-filter: blur(6px); z-index: 2; }
+    .ct-drawer-head #drawerUserAvatar, .ct-drawer-head #drawerUserInitials { width: 56px; height: 56px; border-radius: 20px; border: 2px solid #e58e26; box-shadow: 0 0 0 4px rgba(229,142,38,.22), 0 12px 20px -10px rgba(0,0,0,.6); }
+    .ct-drawer-head #drawerUserName { font-size: 17px; letter-spacing: -.01em; }
+    .ct-drawer-head #drawerTargetExam { background: linear-gradient(135deg, #e58e26, #f4a944); color: #fff; padding: 3px 10px; border-radius: 999px; box-shadow: 0 6px 12px -6px rgba(229,142,38,.9); }
+    .ct-drawer-stats { position: absolute !important; left: 16px; right: 16px; bottom: -34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; z-index: 3; }
+    .ct-drawer-stats > div { background: #fff; border-radius: 18px; padding: 10px 6px; text-align: center; border: 1px solid #e2e8f0; box-shadow: 0 16px 24px -16px rgba(7,43,82,.7); }
+    .ct-drawer-stats b { display: block; font-size: 18px; line-height: 1.1; font-weight: 800; color: #0b3c70; }
+    .ct-drawer-stats span { font-size: 10px; font-weight: 700; color: #7b8aa0; }
+    .ct-drawer-stats > div:nth-child(2) b { color: #c9731a; }
+    .ct-drawer-stats > div:nth-child(3) b { color: #059669; }
+    #partnerPresenceBox { margin: 46px 14px 0; border-radius: 16px; border: 1px solid #e2e8f0 !important; background: #fff; box-shadow: 0 8px 16px -14px rgba(11,60,112,.6); padding: 10px 12px; }
+    #drawerMenuList { padding: 6px 12px 14px; }
+    #drawerMenuList > button { position: relative; padding: 11px 12px !important; border-radius: 18px !important; background: #fff; border: 1px solid #e8eef6;
+      box-shadow: 0 6px 12px -10px rgba(11,60,112,.5); margin-bottom: 7px; transition: transform .18s ease, box-shadow .2s ease, border-color .2s ease; overflow: hidden; }
+    #drawerMenuList > button:hover { transform: translateX(-3px); border-color: rgba(229,142,38,.55); box-shadow: 0 14px 20px -14px rgba(11,60,112,.55); background: #fff !important; }
+    #drawerMenuList > button::before { content: ""; position: absolute; left: 0; top: 14%; bottom: 14%; width: 4px; border-radius: 0 6px 6px 0; background: linear-gradient(#e58e26, #f4a944); transform: scaleY(0); transition: transform .2s ease; }
+    #drawerMenuList > button:hover::before, #drawerMenuList > button:active::before { transform: scaleY(1); }
+    #drawerMenuList > button .w-9.h-9 { width: 40px; height: 40px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(11,60,112,.06), 0 6px 10px -8px rgba(11,60,112,.5); }
+    #drawerMenuList > button .text-slate-400 { width: 24px; height: 24px; border-radius: 999px; background: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #64748b; }
+    #drawerMenuList > button span.rounded-full { width: auto; height: auto; }
+    #drawerMenuList .ct-drawer-group { padding: 14px 6px 8px; margin-top: 2px; }
+    @keyframes ctDrawerIn { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+    .drawer-open #drawerMenuList > * { animation: ctDrawerIn .38s cubic-bezier(.22,1,.36,1) both; }
+    .drawer-open #drawerMenuList > *:nth-child(2) { animation-delay: .04s; } .drawer-open #drawerMenuList > *:nth-child(3) { animation-delay: .08s; }
+    .drawer-open #drawerMenuList > *:nth-child(4) { animation-delay: .12s; } .drawer-open #drawerMenuList > *:nth-child(5) { animation-delay: .16s; }
+    .drawer-open #drawerMenuList > *:nth-child(n+6) { animation-delay: .2s; }
+    #sideDrawer > .p-4.border-t { background: #fff; border-top: 1px solid #e8eef6; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+    .ct-logout { border: 1px solid #fecaca; }
+    .ct-drawer-foot { margin-top: 10px; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #a3b1c6; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 
@@ -1164,7 +1200,7 @@
 
     <aside id="sideDrawer" class="pointer-events-auto absolute top-0 right-0 h-full w-[82vw] max-w-xs bg-white shadow-2xl flex flex-col border-l border-slate-200">
       <!-- Profile Header -->
-      <div class="brand-panel-bg p-6 text-white relative">
+      <div class="brand-panel-bg ct-drawer-head p-6 text-white relative">
         <button onclick="closeDrawer()" aria-label="Close"
           class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-white text-sm">
           ✕
@@ -1179,6 +1215,11 @@
             <p id="drawerUserEmail" class="text-xs text-blue-100/80 truncate"></p>
             <span id="drawerTargetExam" class="inline-block mt-1.5 px-2 py-0.5 rounded bg-white/15 text-[10px] font-bold">APPSC AEE</span>
           </div>
+        </div>
+        <div class="ct-drawer-stats">
+          <div><b id="drawerStatTests">0</b><span>Tests</span></div>
+          <div><b id="drawerStatStreak">0</b><span>🔥 Streak</span></div>
+          <div><b id="drawerStatSyllabus">0%</b><span>Syllabus</span></div>
         </div>
       </div>
 
@@ -1195,7 +1236,7 @@
       </div>
 
       <!-- Menu Options -->
-      <div class="flex-1 overflow-y-auto p-3 space-y-1.5">
+      <div id="drawerMenuList" class="flex-1 overflow-y-auto p-3 space-y-1.5">
         <div class="ct-drawer-group">Study</div>
         <button onclick="openPastResultsPage()" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-slate-50 transition text-left">
           <div class="flex items-center gap-3">
@@ -1274,9 +1315,10 @@
       <!-- Logout -->
       <div class="p-4 border-t border-slate-100">
         <button onclick="handleLogout()"
-          class="w-full py-3 rounded-xl bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-extrabold text-sm transition">
-          Logout
+          class="ct-logout w-full py-3 rounded-xl bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-extrabold text-sm transition">
+          ⎋ Logout
         </button>
+        <div class="ct-drawer-foot">CivTrek · Test Series</div>
       </div>
     </aside>
   </div>
@@ -2723,6 +2765,10 @@
       const key = (currentUser.email || '').toLowerCase();
       const st = computeUserTestStreak((usersDataMap[key] && usersDataMap[key].results) || []);
       document.getElementById('welcomeStreak').textContent = st.streak;
+      const dT = document.getElementById('drawerStatTests'), dS = document.getElementById('drawerStatStreak'), dY = document.getElementById('drawerStatSyllabus');
+      if (dT) dT.textContent = (document.getElementById('statTestsTaken')?.textContent || '0').trim();
+      if (dS) dS.textContent = st.streak;
+      if (dY) dY.textContent = (document.getElementById('drawerSyllabusPct')?.textContent || '0%').trim();
     }
 
     function renderHomeDashboardWidgets() {
