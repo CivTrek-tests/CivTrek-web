@@ -4255,23 +4255,19 @@ body.exam-workspace-root.evaluation-completed #dashboard > .report-switcher-tabs
 
     function syncSectionHeaderLayout() {
         const header = document.getElementById('examSectionTabs');
-        const tabsContainer = document.getElementById('dynamicSectionTabs');
-        const actionsBox = header ? header.querySelector('.header-actions-box') : null;
-        if (!header || !tabsContainer || !actionsBox) return;
-
+        if (!header) return;
+        // The header is always one row (tabs scroll / truncate), so the actions are never moved below.
         header.classList.remove('actions-below');
-        // Portrait/mobile keeps one compact row (tabs scroll horizontally), so never drop the actions below.
-        if (window.matchMedia('(orientation: portrait), (max-width: 768px)').matches) return;
-        requestAnimationFrame(() => {
-            const tabButtons = Array.from(tabsContainer.querySelectorAll('.tab-btn'));
-            if (!tabButtons.length) return;
+        requestAnimationFrame(scrollActiveSectionTabIntoView);
+    }
 
-            const firstTop = tabButtons[0].offsetTop;
-            const tabsWrapped = tabButtons.some(btn => Math.abs(btn.offsetTop - firstTop) > 2);
-            const actionsDropped = actionsBox.offsetTop > tabsContainer.offsetTop + 2;
-
-            header.classList.toggle('actions-below', tabsWrapped || actionsDropped);
-        });
+    function scrollActiveSectionTabIntoView() {
+        const box = document.getElementById('dynamicSectionTabs');
+        const tab = box ? box.querySelector('.tab-btn.active') : null;
+        if (!tab) return;
+        const b = box.getBoundingClientRect(), t = tab.getBoundingClientRect();
+        if (t.left < b.left) box.scrollLeft -= b.left - t.left;
+        else if (t.right > b.right) box.scrollLeft += t.right - b.right;
     }
 
     function trackLayoutOrientationChanges() {
@@ -4702,16 +4698,8 @@ body.exam-workspace-root.evaluation-completed #dashboard > .report-switcher-tabs
         return String(+(Math.round(v * 100) / 100).toFixed(2));
     }
 
-    /* Fractions like 1/3 and 2/3 are shown as ⅓ and ⅔, other values as plain numbers */
+    /* Always decimals (0.33, not a fraction symbol) */
     function instrFmtNum(v) {
-        const whole = Math.floor(v + 1e-9);
-        const frac = v - whole;
-        if (frac > 0.01) {
-            const fr = [[1/5,'⅕'],[1/4,'¼'],[1/3,'⅓'],[2/5,'⅖'],[1/2,'½'],[3/5,'⅗'],[2/3,'⅔'],[3/4,'¾'],[4/5,'⅘']];
-            for (let i = 0; i < fr.length; i++) {
-                if (Math.abs(frac - fr[i][0]) < 0.01) return (whole > 0 ? whole + ' ' : '') + fr[i][1];
-            }
-        }
         return instrPlainNum(v);
     }
 
@@ -4742,8 +4730,8 @@ body.exam-workspace-root.evaluation-completed #dashboard > .report-switcher-tabs
             const meta = quizMetadata[i];
             if (!meta) continue;
             const scheme = markingSchemesArray.find(s => s.id === meta.markingSchemeId) || markingSchemesArray[0] || {};
-            const pos = parseFloat(scheme.pos) || 1;
-            const neg = parseFloat(scheme.neg) || 0;
+            const pos = ctMarkValue(scheme.pos) || 1;
+            const neg = ctMarkValue(scheme.neg) || 0;
             const type = instrQuestionType(meta);
 
             st.total++;
@@ -5242,6 +5230,21 @@ body.exam-workspace-root.evaluation-completed #dashboard > .report-switcher-tabs
         scrollActivePaletteButtonsIntoView();
     }
 
+    /* Reads a mark value; unlike parseFloat, "1/3" is one third and not 1 */
+    function ctMarkValue(v) {
+        const m = String(v).trim().match(/^([+-]?(?:\d*\.)?\d+)\s*\/\s*((?:\d*\.)?\d+)$/);
+        if (m && Number(m[2]) !== 0) return Math.abs(Number(m[1]) / Number(m[2]));
+        return Math.abs(parseFloat(v));   // "-0.33" and "0.33" both mean a 0.33 penalty
+    }
+
+    /* Display: "1/3" -> "0.33", "2/3" -> "0.67", 0.25 -> "0.25", 1 -> "1" */
+    function liveFmtMark(v) {
+        const s = String(v).trim();
+        const m = s.match(/^[+-]?(\d*\.?\d+)\s*\/\s*(\d*\.?\d+)$/);
+        const n = m ? Number(m[1]) / Number(m[2]) : Math.abs(Number(s));
+        return Number.isFinite(n) ? String(+n.toFixed(2)) : s;
+    }
+
     function jumpToSpecificQuestion(targetIndex) {
         if(targetIndex < 1 || targetIndex > totalSteps) return;
         
@@ -5255,6 +5258,7 @@ body.exam-workspace-root.evaluation-completed #dashboard > .report-switcher-tabs
             renderNavigationGrid();
             renderPortraitNavigationStrip();
         }
+        scrollActiveSectionTabIntoView();
 
         const currentDOM = document.getElementById(`wrapper${currentStep}`);
         if(currentDOM) currentDOM.classList.remove('active');
@@ -5264,7 +5268,7 @@ body.exam-workspace-root.evaluation-completed #dashboard > .report-switcher-tabs
         
         // Dynamically update Marking Scheme left of Timer
         const activeScheme = markingSchemesArray.find(s => s.id === quizMetadata[currentStep].markingSchemeId) || markingSchemesArray[0];
-        document.getElementById('qMarkingSchemeDisplay').innerHTML = `<strong>+${activeScheme.pos} / -${activeScheme.neg}</strong>`;
+        document.getElementById('qMarkingSchemeDisplay').innerHTML = `<strong>+${liveFmtMark(activeScheme.pos)} / -${liveFmtMark(activeScheme.neg)}</strong>`;
 
         const nextDOM = document.getElementById(`wrapper${currentStep}`);
         if(nextDOM) nextDOM.classList.add('active');
@@ -5739,11 +5743,11 @@ body.exam-workspace-root.evaluation-completed #dashboard > .report-switcher-tabs
         const penalty = round2(perQ.reduce((a, q) => a + (q.marks < 0 ? -q.marks : 0), 0));
         const skippedMarks = round2(perQ.filter(q => q.res === 's').reduce((a, q) => a + q.max, 0));
         const attempted = core.correct + core.wrong;
-        const uniqSchemes = new Set(markingSchemesArray.map(sc => (parseFloat(sc.pos) || 1) + '|' + (parseFloat(sc.neg) || 0)));
+        const uniqSchemes = new Set(markingSchemesArray.map(sc => (ctMarkValue(sc.pos) || 1) + '|' + (ctMarkValue(sc.neg) || 0)));
         let breakEven = null;
         if (uniqSchemes.size === 1) {
             const sc0 = markingSchemesArray[0];
-            const pos = parseFloat(sc0.pos) || 1, neg = parseFloat(sc0.neg) || 0;
+            const pos = ctMarkValue(sc0.pos) || 1, neg = ctMarkValue(sc0.neg) || 0;
             if (neg > 0) breakEven = { pos: pos, neg: neg, pct: Math.round((neg / (pos + neg)) * 100) };
         }
         const topics = Object.keys(core.topicTracker).map(name => {
@@ -6044,6 +6048,77 @@ body.exam-workspace-root.evaluation-completed #dashboard > .report-switcher-tabs
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { const ov = document.getElementById('pdfMenuOverlay'); if (ov && ov.classList.contains('open')) closePdfMenu(); } });
     window.closePdfMenu = function() { const ov = document.getElementById('pdfMenuOverlay'); if (ov) ov.classList.remove('open'); };
 
+    /* ---------- Charts: fixed A4 size while printing, original size afterwards ---------- */
+    const CT_PRINT_CHARTS = [
+        { id: 'solTimeChart', w: 640, h: 330 },
+        { id: 'statusMetricsBarChart', w: 640, h: 280 }
+    ];
+    let ctPrintChartState = [];
+
+    window.ctPreparePrintCharts = function () {
+        if (!window.Chart || !Chart.getChart || ctPrintChartState.length) return;
+        CT_PRINT_CHARTS.forEach(function (cfg) {
+            try {
+                const ch = Chart.getChart(cfg.id);
+                if (!ch) return;
+                const box = ch.canvas.parentNode, o = ch.options, t = o.scales.x.ticks;
+                const pad = o.layout.padding || {}, font = t.font || {};
+                ctPrintChartState.push({
+                    id: cfg.id, chart: ch, box: box, css: box.style.cssText, w: ch.width, h: ch.height,
+                    dpr: o.devicePixelRatio,
+                    pad: { top: pad.top || 0, right: pad.right || 0, bottom: pad.bottom || 0, left: pad.left || 0 },
+                    ticks: { maxRotation: t.maxRotation, minRotation: t.minRotation, autoSkip: t.autoSkip, autoSkipPadding: t.autoSkipPadding },
+                    font: { size: font.size, weight: font.weight }
+                });
+                ch.stop();   // a running animation would postpone the resize
+                box.style.width = cfg.w + 'px';
+                box.style.maxWidth = 'none';
+                box.style.height = cfg.h + 'px';
+                o.devicePixelRatio = Math.max(2, window.devicePixelRatio || 1);   // sharp in the PDF
+                if (cfg.id === 'solTimeChart') {
+                    const many = ch.data.labels.length > 30;
+                    t.maxRotation = many ? 90 : 0;
+                    t.minRotation = many ? 90 : 0;
+                    t.autoSkip = true;
+                    t.autoSkipPadding = 2;
+                    t.font = { size: 8, weight: 600 };
+                    o.layout.padding = { top: 6, right: 2, bottom: 6, left: 0 };
+                } else {
+                    t.maxRotation = 0;
+                    t.minRotation = 0;
+                    t.autoSkip = false;
+                    t.font = { size: 10, weight: 600 };
+                    o.layout.padding = { top: 24, right: 0, bottom: 10, left: 0 };
+                }
+                ch.resize(cfg.w, cfg.h);
+                ch.update('none');
+            } catch (e) { console.warn('Print chart sizing failed:', e); }
+        });
+    };
+
+    window.ctRestorePrintCharts = function () {
+        const saved = ctPrintChartState;
+        ctPrintChartState = [];
+        saved.forEach(function (s) {
+            try {
+                s.box.style.cssText = s.css;
+                if (Chart.getChart(s.id) !== s.chart) return;   // re-rendered meanwhile
+                const o = s.chart.options, t = o.scales.x.ticks;
+                Object.assign(t, s.ticks);
+                t.font = s.font;
+                o.layout.padding = s.pad;
+                o.devicePixelRatio = s.dpr;
+                s.chart.stop();
+                if (s.w && s.h) s.chart.resize(s.w, s.h);
+                s.chart.resize();    // follow the on-screen box again
+                s.chart.update('none');
+            } catch (e) { console.warn('Print chart restore failed:', e); }
+        });
+    };
+
+    window.addEventListener('beforeprint', window.ctPreparePrintCharts);
+    window.addEventListener('afterprint', window.ctRestorePrintCharts);
+
     window.downloadReportPDF = function(mode) {
         mode = (mode === 'mistakes' || mode === 'summary' || mode === 'bookmarked') ? mode : 'full';
         const body = document.body;
@@ -6057,6 +6132,7 @@ body.exam-workspace-root.evaluation-completed #dashboard > .report-switcher-tabs
             if (restored) return;
             restored = true;
             clearTimeout(safetyTimer);
+            window.ctRestorePrintCharts();
             try {
                 body.removeAttribute('data-print-mode');
                 document.querySelectorAll('#solutionsList [data-print-empty]').forEach(function (n) { n.removeAttribute('data-print-empty'); });
@@ -6077,6 +6153,7 @@ body.exam-workspace-root.evaluation-completed #dashboard > .report-switcher-tabs
             const fire = function () {
                 if (fired) return;
                 fired = true;
+                window.ctPreparePrintCharts();
                 try { window.print(); } catch (e) { console.error(e); restore(); return; }
                 safetyTimer = setTimeout(restore, 30000);   // in case afterprint never fires
             };
@@ -6263,7 +6340,7 @@ body.exam-workspace-root.evaluation-completed #dashboard > .report-switcher-tabs
             if (typeof markingSchemesArray !== 'undefined') {
                 const seen = {};
                 markingSchemesArray.forEach(function(sc) {
-                    const pos = parseFloat(sc.pos) || 1, neg = parseFloat(sc.neg) || 0, key = pos + '|' + neg;
+                    const pos = ctMarkValue(sc.pos) || 1, neg = ctMarkValue(sc.neg) || 0, key = pos + '|' + neg;
                     if (!seen[key]) { seen[key] = 1; schemeList.push([pos, neg]); }
                 });
             }
@@ -7074,8 +7151,8 @@ body.exam-workspace-root.evaluation-completed #dashboard > .report-switcher-tabs
 
             // Get marking scheme for this specific question
             const scheme = markingSchemesArray.find(s => s.id === meta.markingSchemeId) || markingSchemesArray[0];
-            let qPos = parseFloat(scheme.pos) || 1;
-            let qNeg = parseFloat(scheme.neg) || 0;
+            let qPos = ctMarkValue(scheme.pos) || 1;
+            let qNeg = ctMarkValue(scheme.neg) || 0;
             
             maxTotalPossibleScore += qPos;
 
@@ -7128,12 +7205,12 @@ body.exam-workspace-root.evaluation-completed #dashboard > .report-switcher-tabs
                     totalScoreSum += qPos;
                     topicTracker[currentTopic].correct++;
                     statusClass = "status-correct";
-                    statusText = `Correct (+${qPos} Marks)`;
+                    statusText = `Correct (+${liveFmtMark(qPos)} Marks)`;
                 } else {
                     incorrectTrack++;
                     totalScoreSum -= qNeg;
                     statusClass = "status-wrong";
-                    statusText = `Incorrect (-${qNeg} Marks)`;
+                    statusText = `Incorrect (-${liveFmtMark(qNeg)} Marks)`;
                 }
             }
 
@@ -7304,7 +7381,7 @@ body.exam-workspace-root.evaluation-completed #dashboard > .report-switcher-tabs
         document.getElementById('correctVal').innerText = correctTrack;
         document.getElementById('wrongVal').innerText = incorrectTrack;
         document.getElementById('finalScoreVal').innerText = totalScoreSum;
-        document.getElementById('maxScoreVal').innerText = `/ ${maxTotalPossibleScore}`;
+        document.getElementById('maxScoreVal').innerText = `/ ${liveFmtMark(maxTotalPossibleScore)}`;
 
         const circleOffset = 440 - (440 * (Math.max(0, totalScoreSum) / (maxTotalPossibleScore > 0 ? maxTotalPossibleScore : 1)));
         document.getElementById('radialScoreCircle').style.strokeDashoffset = circleOffset;
@@ -8645,6 +8722,12 @@ body.exam-workspace-root #examSectionTabs .header-actions-box .inline-time-box {
 body.exam-workspace-root #examSectionTabs .header-actions-box #qMarkingSchemeDisplay { border-radius: 999px 0 0 999px; border-right: none; }
 body.exam-workspace-root #examSectionTabs .header-actions-box .inline-time-box:not(#qMarkingSchemeDisplay) { background: #072b52; border-color: #072b52; color: #ffffff; font-size: 0.85rem; gap: 6px; border-radius: 0 999px 999px 0; }
 body.exam-workspace-root #examSectionTabs .header-actions-box .inline-time-box:not(#qMarkingSchemeDisplay) svg { color: var(--sk-orange); }
+/* One row on every screen size: tabs shrink / scroll / truncate, actions never wrap */
+body.exam-workspace-root #examSectionTabs.tabs-header-control { flex-wrap: nowrap !important; }
+body.exam-workspace-root #examSectionTabs #dynamicSectionTabs { flex: 1 1 0; min-width: 0; flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: thin; }
+body.exam-workspace-root #examSectionTabs .header-actions-box { flex: 0 0 auto; flex-wrap: nowrap; margin-left: auto !important; }
+body.exam-workspace-root #dynamicSectionTabs .tab-btn { flex: 0 0 auto; min-width: 0; max-width: min(340px, 100%); white-space: nowrap; }
+body.exam-workspace-root #dynamicSectionTabs .tab-btn .section-name-span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>
 
 <style id="civtrek-live-header-portrait">
@@ -8655,7 +8738,7 @@ body.exam-workspace-root #examSectionTabs .header-actions-box .inline-time-box:n
   /* section pill(s) on the left; scroll sideways instead of wrapping */
   body.exam-workspace-root #examSectionTabs #dynamicSectionTabs { flex: 1 1 auto; min-width: 0; width: auto; flex-basis: auto; flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; gap: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   body.exam-workspace-root #examSectionTabs #dynamicSectionTabs::-webkit-scrollbar { display: none; }
-  body.exam-workspace-root #dynamicSectionTabs .tab-btn { flex: 0 0 auto; min-width: 0; max-width: 46vw; font-size: 0.72rem; padding: 4px 10px; gap: 4px; white-space: nowrap; }
+  body.exam-workspace-root #dynamicSectionTabs .tab-btn { flex: 0 0 auto; min-width: 0; max-width: min(46vw, 100%); font-size: 0.72rem; padding: 4px 10px; gap: 4px; white-space: nowrap; }
   body.exam-workspace-root #dynamicSectionTabs .tab-btn .section-name-span { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   body.exam-workspace-root #dynamicSectionTabs .tab-btn .tab-info-icon { width: 16px; height: 16px; font-size: 0.72rem; }
 
@@ -9002,6 +9085,7 @@ body.exam-workspace-root.evaluation-completed #globalTestHeader .header-right-co
         if ($('titleLayer')) $('titleLayer').classList.add('ct-exam-loaded');
         setTimeout(function () { var f = $('examLoginId'); if (f) f.focus(); }, 60);
     }
+    window.__ctSetLogo = setLogo;   // one place that sets every logo + the PDF watermark
     window.__ctNormalizeExamJson = normalize;
     window.__ctApplyNormalizedExam = apply;
 
@@ -9247,7 +9331,7 @@ body.exam-workspace-root.evaluation-completed #globalTestHeader .header-right-co
         var ln = $('loginExamName'); if (ln) { ln.textContent = examNameValue; ln.hidden = !examNameValue; }
         document.title = (examNameValue ? examNameValue + ' | ' : '') + 'CivTrek Solution Report';
         if (typeof d.logoUrl === 'string' && /^(https?:\/\/|data:image\/)/i.test(d.logoUrl)) {
-            ['titleLayerLogoImg', 'instructionsLayerLogoImg', 'examHeaderLogoImg'].forEach(function (id) { var im = $(id); if (im) im.src = d.logoUrl; });
+            if (window.__ctSetLogo) window.__ctSetLogo(d.logoUrl); else ['titleLayerLogoImg', 'instructionsLayerLogoImg', 'examHeaderLogoImg'].forEach(function (id) { var im = $(id); if (im) im.src = d.logoUrl; });
         }
         document.body.classList.remove('lang-export-eng-only', 'lang-export-telugu-only');
         (Array.isArray(d.languageClasses) ? d.languageClasses : []).forEach(function (c) {
@@ -9391,7 +9475,7 @@ body.exam-workspace-root.evaluation-completed #globalTestHeader .header-right-co
     function schemeFor(schemes, id) {
         var arr = Array.isArray(schemes) && schemes.length ? schemes : [{ id: 'default', pos: 1, neg: 0 }];
         var s = arr.find(function (x) { return x.id === id; }) || arr[0];
-        return { pos: parseFloat(s.pos) || 1, neg: parseFloat(s.neg) || 0 };
+        return { pos: ctMarkValue(s.pos) || 1, neg: ctMarkValue(s.neg) || 0 };
     }
     /* Mirrors the scoring used by ctRunFinalEvaluation */
     function evalAnswer(q, sel, schemes) {
@@ -9665,7 +9749,7 @@ body.exam-workspace-root.evaluation-completed #globalTestHeader .header-right-co
             if (c === 'lang-export-eng-only' || c === 'lang-export-telugu-only') document.body.classList.add(c);
         });
         if (/^(https?:\/\/|data:image\/)/i.test(b.logoUrl)) {
-            ['titleLayerLogoImg', 'instructionsLayerLogoImg', 'examHeaderLogoImg'].forEach(function (id) { var im = $(id); if (im) im.src = b.logoUrl; });
+            if (window.__ctSetLogo) window.__ctSetLogo(b.logoUrl); else ['titleLayerLogoImg', 'instructionsLayerLogoImg', 'examHeaderLogoImg'].forEach(function (id) { var im = $(id); if (im) im.src = b.logoUrl; });
         }
     }
 
@@ -11283,5 +11367,17 @@ body.exam-workspace-root.evaluation-completed #globalTestHeader .header-right-co
     }, true);
 })();
 </script>
+<style id="civtrek-print-charts">
+/* Print / PDF: chart boxes match the size set by ctPreparePrintCharts(), nothing may spill out of them */
+@media print {
+  html body #resultsReportSectionPanel .dashboard-card .chart-container { position: relative !important; display: block !important; width: 640px !important; max-width: 100% !important; min-height: 0 !important; overflow: hidden !important; padding: 0 !important; flex: none !important; }
+  html body #resultsReportSectionPanel #timeAnalysisCard #timeChartWrap { height: 330px !important; margin: 0 auto 16px !important; }
+  html body #resultsReportSectionPanel .status-summary-card .chart-container { height: 280px !important; margin: 0 auto 8px !important; }
+  html body #resultsReportSectionPanel .dashboard-card .chart-container canvas { display: block; width: 100% !important; height: 100% !important; }
+  html body #resultsReportSectionPanel .dashboard-card, html body #resultsReportSectionPanel .time-card { height: auto !important; max-height: none !important; break-inside: avoid; page-break-inside: avoid; }
+  html body #resultsReportSectionPanel .tc-legend { position: static !important; margin: 0 0 8px !important; break-inside: avoid; page-break-inside: avoid; }
+  html body #resultsReportSectionPanel #timeInsights { position: static !important; break-inside: avoid; page-break-inside: avoid; }
+}
+</style>
 </body>
 </html>

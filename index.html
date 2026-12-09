@@ -213,6 +213,27 @@
       #syllabusPrintArea .sp-meta { font-size: 12px; color: #64748b; font-weight: 600; padding-bottom: 12px; border-bottom: 2px solid #0b3c70; margin-bottom: 16px; }
       #syllabusPrintArea .sp-body { font-size: 14px; line-height: 1.7; white-space: pre-wrap; word-wrap: break-word; }
     }
+  
+    /* ===== CivTrek UI polish ===== */
+    html { scroll-behavior: smooth; }
+    ::selection { background: rgba(229, 142, 38, 0.25); }
+    body { background-image: radial-gradient(900px 380px at 100% -80px, rgba(229,142,38,.08), transparent 60%), radial-gradient(800px 380px at -10% -60px, rgba(11,60,112,.08), transparent 60%); background-attachment: fixed; -webkit-font-smoothing: antialiased; }
+    body header.sticky { box-shadow: 0 6px 20px -12px rgba(11,60,112,.35); }
+    body button { transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease; }
+    body button:active:not(:disabled) { transform: scale(.97); }
+    body input:focus, body select:focus, body textarea:focus { outline: none; box-shadow: 0 0 0 3px rgba(11,60,112,.13); border-color: var(--navy); }
+    body .shadow-sm { box-shadow: 0 1px 2px rgba(11,60,112,.05), 0 6px 16px -10px rgba(11,60,112,.22); }
+    body .rounded-2xl.border.shadow-sm { transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease; }
+    #importantNoticeModal, #noticeFormModal, #calendarModal { backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+    .ct-streak-box { background-image: linear-gradient(135deg, rgba(255,255,255,.9), rgba(229,142,38,.07)); box-shadow: 0 8px 18px -14px rgba(229,142,38,.9); }
+    .ct-guide-hero { padding: 16px 18px; border-radius: 20px; background: linear-gradient(135deg, #0b3c70 0%, #12589f 60%, #e58e26 170%); color: #fff; box-shadow: 0 14px 28px -18px rgba(11,60,112,.85); }
+    .ct-guide-hero h1 { color: #fff; }
+    .ct-guide-hero p { color: rgba(255,255,255,.78); }
+    .ct-guide-hero button { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.28); color: #fff; }
+    #guideView .guide-card { border-left: 4px solid var(--orange); transition: transform .25s ease, box-shadow .25s ease; }
+    #guideView .guide-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -18px rgba(11,60,112,.45); }
+    #guideView .guide-card ul li::marker { color: var(--orange); }
+    #guideView .guide-card h2 { letter-spacing: -.01em; }
   </style>
 
   <!-- MathJax v3 (same inline $...$ / $$...$$ configuration as exam.html) for the Saved / Revision cards -->
@@ -532,7 +553,7 @@
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-3.5">
           <div class="pb-3 border-b border-slate-100 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-navy">🔥 Daily Streak Comparison</span>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-navy">🔥 Test Streak Comparison</span>
               <span class="text-[10px] font-semibold text-slate-400">Active tests only</span>
             </div>
             <div id="dailyStreakCompareGrid" class="grid grid-cols-2 gap-2.5"></div>
@@ -742,7 +763,7 @@
 
     <!-- VIEW F: COMPLETE PORTAL & EXAM GUIDE BOOK -->
     <main id="guideView" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 pb-20 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="ct-guide-hero flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <button onclick="showHomeView()"
             class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:border-navy text-navy flex items-center justify-center font-bold shadow-sm">
@@ -750,7 +771,7 @@
           </button>
           <div>
             <h1 class="text-lg sm:text-xl font-extrabold text-navy leading-tight">CivTrek Portal Guide Book</h1>
-            <p class="text-[11px] font-semibold text-slate-400">Complete manual for Tests, Analytics, Revision, Offline Mode &amp; Admin tools</p>
+            <p class="text-[11px] font-semibold text-slate-400">Complete manual for Tests, Test Streak, Notices, Analytics, Revision, Offline Mode &amp; Admin tools</p>
           </div>
         </div>
       </div>
@@ -758,17 +779,80 @@
       <!-- Quick Search inside Guide -->
       <div class="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm">
         <input type="search" id="guideSearchInput" oninput="filterGuideSections()"
-          placeholder="Search guide topics (e.g., Live, Pending, Offline, Streak, Calculator, Move)..."
+          placeholder="Search guide topics (e.g., Live, Pending, Offline, Streak, Notice, Calculator, Move)..."
           class="w-full px-3.5 py-2 text-sm bg-paper border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-navy" />
       </div>
 
       <div id="guideSectionsContainer" class="space-y-3.5">
 
+        <!-- Sidebar Menu (☰) at a Glance -->
+        <div class="guide-card bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-base shrink-0">☰</span>
+            <h2 class="text-sm sm:text-base font-extrabold text-navy">1. Sidebar Menu (☰) at a Glance</h2>
+          </div>
+          <ul class="space-y-1.5 text-xs font-semibold text-slate-600 leading-relaxed list-disc pl-5">
+            <li><b>Status line:</b> shows your account and an <b>Online / Offline</b> badge. Offline means results will sync automatically when the connection returns.</li>
+            <li><b>Past Results (🏆):</b> every test you and your partner attempted, with scores and ranks.</li>
+            <li><b>Test Analysis (📊):</b> accuracy, negative-marking impact, section speed, topic proficiency and head-to-head trends.</li>
+            <li><b>Saved / Revision (⭐):</b> all starred questions for spoiler-free revision. The small counter shows how many are saved.</li>
+            <li><b>Syllabus Coverage (📚):</b> chapter-wise Read / Tested tracking. The percentage chip shows your overall completion.</li>
+            <li><b>Calendar &amp; Dates:</b> monthly grid of exam target dates and scheduled mock tests.</li>
+            <li><b>Portal Guide Book:</b> this manual. <b>Settings</b> and <b>Connect GitHub</b> hold profile and sync options; <b>Logout</b> signs you out of this device.</li>
+          </ul>
+        </div>
+
+        <!-- Home Screen, Countdowns &amp; Test Schedule -->
+        <div class="guide-card bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-brandOrange-light text-brandOrange-deep flex items-center justify-center text-base shrink-0">🏠</span>
+            <h2 class="text-sm sm:text-base font-extrabold text-navy">2. Home Screen, Countdowns &amp; Test Schedule</h2>
+          </div>
+          <ul class="space-y-1.5 text-xs font-semibold text-slate-600 leading-relaxed list-disc pl-5">
+            <li><b>Exam Countdowns &amp; Calendar (📅):</b> the top strip shows days remaining for your target exams (the nearest one is highlighted). Tap it to open the calendar.</li>
+            <li><b>Important Notice Bell (🔔):</b> opens the notice overlay. An orange dot means there is something new (see the Notice section below).</li>
+            <li><b>Test Schedule Tabs:</b> <b>Today's</b> (live and today's upcoming tests), <b>Upcoming</b> (future scheduled tests) and <b>Pending</b> (all unattempted tests waiting for you).</li>
+            <li><b>Quick Stats:</b> Tests Taken, Average Accuracy, Rank-1 wins and Negative Marks Lost (with wrong / attempted count).</li>
+            <li><b>Test Streak Comparison (🔥):</b> your consecutive-test streak side by side with your study partner, with a crown (👑) for the leader.</li>
+            <li><b>Partner Status Pill:</b> every test card shows whether your partner has finished that test (<i>Done ✓</i> or <i>Pending</i>).</li>
+          </ul>
+        </div>
+
+        <!-- Test Streak (How It Works) -->
+        <div class="guide-card bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center text-base shrink-0">🔥</span>
+            <h2 class="text-sm sm:text-base font-extrabold text-navy">3. Test Streak (How It Works)</h2>
+          </div>
+          <ul class="space-y-1.5 text-xs font-semibold text-slate-600 leading-relaxed list-disc pl-5">
+            <li><b>What counts:</b> the number of <b>consecutive tests</b>, newest to oldest, that you have attempted without skipping any. It is shown as e.g. <i>🔥 5 Tests</i>.</li>
+            <li><b>Which tests are counted:</b> only active tests that are already available (no start time, or the start time has passed). Upcoming tests do not break your streak.</li>
+            <li><b>Latest test pending (⏳):</b> if the newest test is not attempted yet, your streak is kept. Attempt it to grow the streak.</li>
+            <li><b>Streak breaks:</b> when you skip an older test and attempt a newer one, the streak stops at the skipped test. Attempting the skipped (PENDING) test later restores the chain.</li>
+            <li><b>Re-attempts</b> do not add extra points; each test counts once. Deleted tests are ignored.</li>
+          </ul>
+        </div>
+
+        <!-- Important Notice Overlay -->
+        <div class="guide-card bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center text-base shrink-0">🔔</span>
+            <h2 class="text-sm sm:text-base font-extrabold text-navy">4. Important Notice Overlay</h2>
+          </div>
+          <ul class="space-y-1.5 text-xs font-semibold text-slate-600 leading-relaxed list-disc pl-5">
+            <li><b>Auto-open:</b> the overlay opens when you open or refresh the portal on the Home screen, only if there is something to show. It does not pop up when you return from an exam or browse inside folders.</li>
+            <li><b>NEW Tests (24 hrs only):</b> the <i>New Tests</i> list shows only tests <b>added in the last 1 day</b>. After 24 hours a test disappears from this list automatically. Editing or moving a test does not make it NEW again.</li>
+            <li><b>Customized Notices:</b> admin announcements with an icon, colour and bullet points. They stay until the admin edits or deletes them.</li>
+            <li><b>Open Test →:</b> jumps straight to that test inside its folder.</li>
+            <li><b>Admin only:</b> <b>+ Add Notice</b>, ✏️ edit and 🗑️ delete appear for the admin account.</li>
+          </ul>
+        </div>
+
         <!-- Section 1: Test Status Badges -->
         <div class="guide-card bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-3">
           <div class="flex items-center gap-2.5">
             <span class="w-9 h-9 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-base shrink-0">🏷️</span>
-            <h2 class="text-sm sm:text-base font-extrabold text-navy">1. Test Status Badges (READY, LIVE, PENDING, UPCOMING)</h2>
+            <h2 class="text-sm sm:text-base font-extrabold text-navy">5. Test Status Badges (READY, LIVE, PENDING, UPCOMING)</h2>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <div class="p-3 rounded-xl bg-paper border border-slate-200/70 space-y-1">
@@ -798,26 +882,11 @@
           </div>
         </div>
 
-        <!-- Section 2: Home Dashboard & Schedule -->
-        <div class="guide-card bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-2.5">
-          <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-xl bg-brandOrange-light text-brandOrange-deep flex items-center justify-center text-base shrink-0">🏠</span>
-            <h2 class="text-sm sm:text-base font-extrabold text-navy">2. Home Screen, Countdowns &amp; Test Schedule</h2>
-          </div>
-          <ul class="space-y-1.5 text-xs font-semibold text-slate-600 leading-relaxed list-disc pl-5">
-            <li><b>Exam Countdowns &amp; Calendar (📅):</b> The top strip shows days remaining for your target exams. Tap the calendar icon to inspect exam target dates and scheduled mock tests in a monthly grid.</li>
-            <li><b>Important Notice Bell (🔔):</b> Displays recent test additions and important admin announcements in a scrollable popup whenever you open or refresh the portal.</li>
-            <li><b>Test Schedule Tabs:</b> Switch between <b>Today's</b> (live and today's upcoming tests), <b>Upcoming</b> (future scheduled tests), and <b>Pending</b> (all unattempted tests waiting for you).</li>
-            <li><b>Daily Streak Comparison (🔥):</b> Submitting at least one active test per day builds your daily streak, compared side-by-side with your study partner with a crown (👑) for the leader.</li>
-            <li><b>Partner Status Pill:</b> Every test card displays whether your partner has finished that test (<i>Done ✓</i> or <i>Pending</i>) in real time.</li>
-          </ul>
-        </div>
-
-        <!-- Section 3: Folders & Global Search -->
+<!-- Section 3: Folders & Global Search -->
         <div class="guide-card bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-2.5">
           <div class="flex items-center gap-2.5">
             <span class="w-9 h-9 rounded-xl bg-navy-light text-navy flex items-center justify-center text-base shrink-0">📂</span>
-            <h2 class="text-sm sm:text-base font-extrabold text-navy">3. Subjects, Folders &amp; Global Question Search</h2>
+            <h2 class="text-sm sm:text-base font-extrabold text-navy">6. Subjects, Folders &amp; Global Question Search</h2>
           </div>
           <ul class="space-y-1.5 text-xs font-semibold text-slate-600 leading-relaxed list-disc pl-5">
             <li><b>🏗️ Technical &amp; 📰 Non-Technical:</b> Each domain is organised into <i>Topic-wise, Chapter-wise, Subject-wise, Multi-Subject,</i> and <i>Full-Length</i> categories with a completion progress bar on every folder.</li>
@@ -825,11 +894,11 @@
           </ul>
         </div>
 
-        <!-- Section 4: Live Exam & Offline Mode -->
+<!-- Section 4: Live Exam & Offline Mode -->
         <div class="guide-card bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-2.5">
           <div class="flex items-center gap-2.5">
             <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-base shrink-0">📝</span>
-            <h2 class="text-sm sm:text-base font-extrabold text-navy">4. Exam Interface, Offline Mode &amp; Question Palette</h2>
+            <h2 class="text-sm sm:text-base font-extrabold text-navy">7. Exam Interface, Offline Mode &amp; Question Palette</h2>
           </div>
           <ul class="space-y-1.5 text-xs font-semibold text-slate-600 leading-relaxed list-disc pl-5">
             <li><b>Offline Exam Support:</b> Once you tap Start Test online, the test JSON is cached in your browser and loaded into RAM. You can turn off mobile data / Wi-Fi (or use Airplane mode) and even refresh safely without losing the test; your result syncs automatically when you reconnect.</li>
@@ -839,11 +908,11 @@
           </ul>
         </div>
 
-        <!-- Section 5: Solution Report, Results, Analysis & Revision -->
+<!-- Section 5: Solution Report, Results, Analysis & Revision -->
         <div class="guide-card bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-2.5">
           <div class="flex items-center gap-2.5">
             <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-base shrink-0">📊</span>
-            <h2 class="text-sm sm:text-base font-extrabold text-navy">5. Solution Report, Past Results, Analysis &amp; Revision</h2>
+            <h2 class="text-sm sm:text-base font-extrabold text-navy">8. Solution Report, Past Results, Analysis &amp; Revision</h2>
           </div>
           <ul class="space-y-1.5 text-xs font-semibold text-slate-600 leading-relaxed list-disc pl-5">
             <li><b>Detailed Solution Breakdown:</b> Filter questions using the <b>Subject / Topic dropdown</b>, keyword search box, <i>All / Mistakes / ★ Saved</i> pills, or jump directly with <i>Next Mistake ⚡</i>.</li>
@@ -855,16 +924,44 @@
           </ul>
         </div>
 
-        <!-- Section 6: Admin Controls -->
+<!-- Section 6: Admin Controls -->
         <div class="guide-card bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-2.5">
           <div class="flex items-center gap-2.5">
             <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-base shrink-0">🛠️</span>
-            <h2 class="text-sm sm:text-base font-extrabold text-navy">6. Admin Controls (Folders, Tests, Move &amp; Cleanup)</h2>
+            <h2 class="text-sm sm:text-base font-extrabold text-navy">9. Admin Controls (Folders, Tests, Move &amp; Cleanup)</h2>
           </div>
           <ul class="space-y-1.5 text-xs font-semibold text-slate-600 leading-relaxed list-disc pl-5">
             <li><b>Flexible Folders &amp; Tests (+):</b> Inside Technical or Non-Technical at any folder depth, tap <b>+</b> to create subfolders or upload new JSON tests.</li>
             <li><b>Test Card Menu (⋮):</b> Use <b>Move Test</b> to relocate a test to another folder, <b>Edit</b> to update details or replace its JSON file (the currently attached filename is shown in the modal), or <b>Delete</b> to remove the test, its GitHub JSON, and linked results.</li>
             <li><b>Settings → Scan &amp; Clean:</b> Scans your GitHub <code>tests/</code> directory for any orphaned JSON files not linked to an active test and deletes them in one click.</li>
+          </ul>
+        </div>
+
+<!-- Settings, Sync &amp; Partner -->
+        <div class="guide-card bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-base shrink-0">⚙️</span>
+            <h2 class="text-sm sm:text-base font-extrabold text-navy">10. Settings, Sync &amp; Partner</h2>
+          </div>
+          <ul class="space-y-1.5 text-xs font-semibold text-slate-600 leading-relaxed list-disc pl-5">
+            <li><b>Real-time sync:</b> tests, results, notices and streaks are shared with your study partner through the cloud. If sync fails you will see a <i>device only</i> toast; retry when online.</li>
+            <li><b>Connect GitHub:</b> used by the admin to store and read the test JSON files.</li>
+            <li><b>Settings → Scan &amp; Clean:</b> removes orphaned JSON files that are not linked to any test.</li>
+          </ul>
+        </div>
+
+        <!-- Quick Answers (FAQ) -->
+        <div class="guide-card bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base shrink-0">❓</span>
+            <h2 class="text-sm sm:text-base font-extrabold text-navy">11. Quick Answers (FAQ)</h2>
+          </div>
+          <ul class="space-y-1.5 text-xs font-semibold text-slate-600 leading-relaxed list-disc pl-5">
+            <li><b>Start button is locked?</b> The test is scheduled for a later time. Open the syllabus now and start after the start time.</li>
+            <li><b>Partner score not visible?</b> It unlocks after you attempt the same test.</li>
+            <li><b>My streak looks low?</b> Check the <b>Pending</b> tab; a skipped older test stops the chain.</li>
+            <li><b>Notice overlay is empty or not opening?</b> There is no new test in the last 24 hours and no admin notice.</li>
+            <li><b>Lost connection in an exam?</b> Keep going; the test is cached and the result syncs when you are back online.</li>
           </ul>
         </div>
 
@@ -2153,7 +2250,7 @@
       orange:  { label: 'Orange',  badge: 'bg-brandOrange-light text-brandOrange-deep', pill: 'bg-brandOrange-light text-brandOrange-deep border-amber-200', border: 'border-amber-200', ring: 'peer-checked:border-brandOrange peer-checked:bg-brandOrange-light/60', dot: 'bg-brandOrange' }
     };
     const NOTICE_FROM_EXAM_KEY = 'CIVTREK_FROM_EXAM_V1';
-    const RECENT_UPDATE_MS = 7 * 86400000;
+    const RECENT_UPDATE_MS = 86400000; // NEW = only tests added in the last 1 day (24 hrs)
 
     function getCustomNotices() {
       return Array.isArray(sharedData.customNotices) ? sharedData.customNotices.filter(n => n && n.id) : [];
@@ -2166,6 +2263,22 @@
       return fromId > 0 ? fromId : 0;
     }
 
+    function getTestCreatedStamp(t) {
+      const c = Number(t && t.createdAt);
+      if (c > 0) return c;
+      const fromId = Number(String((t && t.id) || '').replace(/\D/g, ''));
+      return fromId > 0 ? fromId : getTestStamp(t);
+    }
+
+    // Only tests ADDED within the last 24 hours (editing / moving a test does not re-flag it as NEW)
+    function getNewTests() {
+      const now = Date.now();
+      return (sharedData.tests || [])
+        .filter(t => t && t.id && (now - getTestCreatedStamp(t)) <= RECENT_UPDATE_MS && getTestCreatedStamp(t) <= now + 60000)
+        .slice()
+        .sort((a, b) => getTestCreatedStamp(b) - getTestCreatedStamp(a));
+    }
+
     function getLatestTests() {
       return (sharedData.tests || [])
         .filter(t => t && t.id)
@@ -2174,14 +2287,14 @@
     }
 
     function hasNoticeContent() {
-      return getCustomNotices().length > 0 || getLatestTests().length > 0;
+      return getCustomNotices().length > 0 || getNewTests().length > 0;
     }
 
     function updateNoticeBellDot() {
       const dot = document.getElementById('noticeBellDot');
       if (!dot) return;
       const now = Date.now();
-      const recent = getLatestTests().some(t => now - getTestStamp(t) <= RECENT_UPDATE_MS);
+      const recent = getNewTests().length > 0;
       dot.classList.toggle('hidden', !(getCustomNotices().length > 0 || recent));
     }
 
@@ -2227,7 +2340,7 @@
           </div>`;
       }).join('') : '';
 
-      const latest = getLatestTests();
+      const latest = getNewTests();
       const testsHtml = latest.length ? latest.map(t => {
         const isTech = (t.domain || 'technical') === 'technical';
         const domPill = isTech ? 'bg-navy-light text-navy' : 'bg-brandOrange-light text-brandOrange-deep';
@@ -2256,7 +2369,7 @@
             </div>
           </div>`;
       }).join('') : `
-          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-4 text-center text-xs font-semibold text-slate-400">No tests added yet.</div>`;
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-4 text-center text-xs font-semibold text-slate-400">No new tests in the last 24 hours.</div>`;
 
       const customSectionHtml = customs.length ? `
         <section class="space-y-2.5">
@@ -2268,7 +2381,7 @@
         ${customSectionHtml}
         <section class="space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider flex items-center gap-1.5"><span class="w-1.5 h-4 rounded-full bg-navy"></span>Latest Test Updates</h4>
+            <h4 class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider flex items-center gap-1.5"><span class="w-1.5 h-4 rounded-full bg-navy"></span>New Tests · Last 24 hrs</h4>
             ${latest.length ? `<span class="text-[10px] font-extrabold text-slate-400">${latest.length} Test${latest.length === 1 ? '' : 's'}</span>` : ''}
           </div>
           ${testsHtml}
@@ -2401,28 +2514,21 @@
       showToast(ok === false ? 'Deleted on this device only - sync failed' : 'Notice deleted');
     };
 
-    function computeUserDailyStreak(resultsList) {
-      // Strictly count only currently active (non-deleted) tests in the portal
-      const activeTestIds = new Set((sharedData.tests || []).map(t => t.id));
-      const valid = (resultsList || []).filter(r => r && r.timestamp && activeTestIds.has(r.testId));
-      const daySet = new Set(valid.map(r => getLocalIsoDate(new Date(Number(r.timestamp)))));
-
-      const todayIso = getLocalIsoDate(new Date());
-      const doneToday = daySet.has(todayIso);
-
-      let streak = 0;
-      const cursor = new Date();
-      let iso = todayIso;
-      if (!doneToday) {
-        cursor.setDate(cursor.getDate() - 1);
-        iso = getLocalIsoDate(cursor);
-      }
-      while (daySet.has(iso)) {
-        streak++;
-        cursor.setDate(cursor.getDate() - 1);
-        iso = getLocalIsoDate(cursor);
-      }
-      return { streak, doneToday };
+    // TEST STREAK: how many consecutive tests (newest -> oldest) you have attempted without skipping one.
+    // Only tests that are already available (no start time, or start time passed) and still active count.
+    // If the newest test is not attempted yet it is "pending" - streak is kept until you miss one more.
+    function computeUserTestStreak(resultsList) {
+      const now = Date.now();
+      const doneIds = new Set((resultsList || []).filter(r => r && r.testId).map(r => r.testId));
+      const avail = (sharedData.tests || []).filter(t => t && t.id).map(t => {
+        const st = t.startTime ? new Date(t.startTime).getTime() : NaN;
+        return { id: t.id, key: isNaN(st) ? getTestCreatedStamp(t) : st };
+      }).filter(x => x.key <= now).sort((x, y) => y.key - x.key);
+      if (!avail.length) return { streak: 0, doneLatest: true, total: 0 };
+      const doneLatest = doneIds.has(avail[0].id);
+      let i = doneLatest ? 0 : 1, streak = 0;
+      while (i < avail.length && doneIds.has(avail[i].id)) { streak++; i++; }
+      return { streak, doneLatest, total: avail.length };
     }
 
     function renderHomeDashboardWidgets() {
@@ -2470,19 +2576,19 @@
           ? (sharedData.profiles?.[partnerKey]?.name || partnerKey.split('@')[0]).split(' ')[0]
           : 'Partner';
 
-        const mySt = computeUserDailyStreak(usersDataMap[meKey]?.results || []);
-        const ptSt = computeUserDailyStreak(partnerKey ? (usersDataMap[partnerKey]?.results || []) : []);
+        const mySt = computeUserTestStreak(usersDataMap[meKey]?.results || []);
+        const ptSt = computeUserTestStreak(partnerKey ? (usersDataMap[partnerKey]?.results || []) : []);
 
         const myLeads = mySt.streak > ptSt.streak;
         const ptLeads = ptSt.streak > mySt.streak;
 
         const buildStreakBox = (label, isMe, st, leads) => {
-          const dayLbl = st.streak === 1 ? '1 Day' : `${st.streak} Days`;
-          const todayBadge = st.doneToday
-            ? `<span class="text-[10px] font-bold text-emerald-600">✓ Done today</span>`
-            : `<span class="text-[10px] font-semibold text-amber-600">⏳ Pending today</span>`;
+          const dayLbl = st.streak === 1 ? '1 Test' : `${st.streak} Tests`;
+          const todayBadge = st.doneLatest
+            ? `<span class="text-[10px] font-bold text-emerald-600">✓ Latest test done</span>`
+            : `<span class="text-[10px] font-semibold text-amber-600">⏳ Latest test pending</span>`;
           return `
-            <div class="rounded-xl p-3 border ${leads ? 'bg-amber-50/70 border-brandOrange/60' : 'bg-paper border-slate-200/70'} flex flex-col gap-1">
+            <div class="ct-streak-box rounded-xl p-3 border ${leads ? 'bg-amber-50/70 border-brandOrange/60' : 'bg-paper border-slate-200/70'} flex flex-col gap-1">
               <div class="flex items-center justify-between gap-1">
                 <span class="text-[11px] font-extrabold text-navy truncate">${escapeHtml(label)}${isMe ? ' (You)' : ''}</span>
                 ${leads ? '<span class="text-xs" title="Leading streak">👑</span>' : ''}
