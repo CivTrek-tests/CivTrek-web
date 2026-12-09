@@ -421,6 +421,22 @@
     #sideDrawer > .p-4.border-t { background: #fff; border-top: 1px solid #e8eef6; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
     .ct-logout { border: 1px solid #fecaca; }
     .ct-drawer-foot { margin-top: 10px; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #a3b1c6; }
+    /* ===== Sidebar tidy-up ===== */
+    .ct-drawer-head { overflow: visible !important; border-radius: 0 0 32px 0; }
+    .ct-drawer-head::before { right: 0; top: 0; width: 150px; height: 150px; border-radius: 0 0 0 150px; background: radial-gradient(circle at 100% 0%, rgba(229,142,38,.5), transparent 70%); }
+    .ct-drawer-head::after { border-radius: 0 0 32px 0; }
+    .ct-drawer-head > .flex { padding-right: 34px; }
+    #drawerMenuList { display: flex; flex-direction: column; gap: 0; padding: 4px 14px 14px; }
+    #drawerMenuList > * { margin: 0 !important; }
+    #drawerMenuList > button { margin-bottom: 6px !important; box-shadow: none !important; border: 1px solid #e8eef6; border-radius: 16px !important; padding: 9px 12px !important; min-height: 56px; }
+    #drawerMenuList > button:hover { transform: none; background: #fff7ec !important; border-color: #f2c98f; }
+    #drawerMenuList > button > .flex:first-child { gap: 12px; min-width: 0; }
+    #drawerMenuList > button .w-9.h-9 { flex-shrink: 0; box-shadow: none; }
+    #drawerMenuList > button .font-bold { font-size: 14px; line-height: 1.2; }
+    #drawerMenuList .ct-drawer-group { padding: 14px 4px 8px; }
+    #drawerMenuList .ct-drawer-group:first-child { padding-top: 6px; }
+    #partnerPresenceBox { margin: 48px 14px 6px !important; }
+    #sideDrawer > .p-4.border-t { padding-top: 12px; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 
