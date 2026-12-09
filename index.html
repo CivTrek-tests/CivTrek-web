@@ -360,6 +360,31 @@
     #homeDashboardWidgets .text-\[11px\].font-extrabold.uppercase { letter-spacing: .12em; }
     header img { filter: drop-shadow(0 4px 8px rgba(11,60,112,.18)); }
     body ::-webkit-scrollbar-thumb { background: linear-gradient(#94a9c4, #cbd5e1); }
+    /* ===== Organized layout (round 3) ===== */
+    #homeView { display: flex; flex-direction: column; gap: 20px; }
+    #homeView > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+    #homeDashboardWidgets:not(.hidden) { display: contents; }
+    #welcomeCard { order: 0; } #countdownRow { order: 1; } #navHeaderBar { order: 2; }
+    #upcomingScheduleCard { order: 3; } #foldersGrid { order: 4; } #testsGrid { order: 5; }
+    #globalQuestionResults { order: 6; } #emptyWorkspaceState { order: 6; } #progressCard { order: 9; }
+    #welcomeCard.ct-welcome:not(.hidden) { display: flex; }
+    .ct-welcome { align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 24px; color: #fff; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #072b52, #0b3c70 55%, #14589f); box-shadow: 0 22px 34px -22px rgba(7,43,82,.9), inset 0 1px 0 rgba(255,255,255,.15); }
+    .ct-welcome::after { content: ""; position: absolute; right: -30px; top: -50px; width: 150px; height: 150px; border-radius: 999px; background: radial-gradient(rgba(229,142,38,.6), transparent 70%); }
+    .ct-welcome-streak { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; min-width: 64px; padding: 8px 12px; border-radius: 18px;
+      background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(8px); font-size: 10px; font-weight: 700; color: rgba(255,255,255,.85); }
+    .ct-welcome-streak b { font-size: 22px; line-height: 1; color: #fff; font-weight: 800; }
+    #statTiles > div { position: relative; border-radius: 18px !important; padding: 14px 8px 12px !important; border: 1px solid #e2e8f0; background: #fff !important; box-shadow: 0 10px 18px -14px rgba(11,60,112,.5); }
+    #statTiles > div::before { display: block; width: 30px; height: 30px; margin: 0 auto 6px; border-radius: 10px; line-height: 30px; font-size: 15px; }
+    #statTiles > div:nth-child(1)::before { content: "📝"; background: #e6f0fa; }
+    #statTiles > div:nth-child(2)::before { content: "🎯"; background: #dcfce7; }
+    #statTiles > div:nth-child(3)::before { content: "🥇"; background: #fff4e6; }
+    #statTiles > div:nth-child(4)::before { content: "➖"; background: #fee2e2; }
+    #statTiles > div:nth-child(4) { background: #fff7f7 !important; border-color: #fecaca; }
+    .ct-meta-chip { padding: 3px 9px; border-radius: 999px; background: #eef3f9; border: 1px solid #dbe5f1; color: #4a5d78; font-size: 10.5px; font-weight: 700; }
+    .ct-meta-chip:first-child { background: #e6f0fa; color: #0b3c70; }
+    .ct-drawer-group { padding: 12px 10px 4px; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #94a3b8; display: flex; align-items: center; gap: 8px; }
+    .ct-drawer-group::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #dbe5f1, transparent); }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 
@@ -592,8 +617,18 @@
     <!-- VIEW A: HOME & FOLDER WORKSPACE -->
     <main id="homeView" class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 pb-28 space-y-5">
 
+      <!-- Welcome card -->
+      <div id="welcomeCard" class="hidden ct-welcome">
+        <div class="min-w-0">
+          <div id="welcomeHi" class="text-[11px] font-bold uppercase tracking-widest text-white/70">Welcome back</div>
+          <div id="welcomeName" class="text-xl font-extrabold text-white truncate">Hi 👋</div>
+          <div id="welcomeSub" class="text-xs font-semibold text-white/80 mt-0.5"></div>
+        </div>
+        <div class="ct-welcome-streak"><span class="text-lg">🔥</span><b id="welcomeStreak">0</b><span>streak</span></div>
+      </div>
+
       <!-- 1. Multi-Exam Countdown Strip + Calendar Icon -->
-      <div class="flex items-center gap-2">
+      <div id="countdownRow" class="flex items-center gap-2">
         <div id="examCountdownsStrip" class="flex-1 flex items-center gap-2.5 overflow-x-auto no-scrollbar py-0.5"></div>
         <button onclick="openCalendarModal()" aria-label="Exam Calendar" title="Calendar"
           class="w-11 h-11 rounded-2xl bg-white hover:bg-navy-light text-navy border border-slate-200/90 hover:border-navy shadow-sm flex items-center justify-center shrink-0 transition">
@@ -677,15 +712,15 @@
         </div>
 
         <!-- Daily Streak Comparison (Option 1) + 4-Box Quick Stats -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-3.5">
+        <div id="progressCard" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-3.5">
           <div class="pb-3 border-b border-slate-100 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-navy">🔥 Test Streak Comparison</span>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-navy">📈 My Progress · 🔥 Streak</span>
               <span class="text-[10px] font-semibold text-slate-400">Active tests only</span>
             </div>
             <div id="dailyStreakCompareGrid" class="grid grid-cols-2 gap-2.5"></div>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+          <div id="statTiles" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
             <div class="bg-paper rounded-xl p-3">
               <div id="statTestsTaken" class="text-lg sm:text-xl font-extrabold text-navy">0</div>
               <div class="text-[11px] font-bold text-slate-400 mt-0.5">Tests Taken</div>
@@ -1161,6 +1196,7 @@
 
       <!-- Menu Options -->
       <div class="flex-1 overflow-y-auto p-3 space-y-1.5">
+        <div class="ct-drawer-group">Study</div>
         <button onclick="openPastResultsPage()" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-slate-50 transition text-left">
           <div class="flex items-center gap-3">
             <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-base">🏆</span>
@@ -1200,6 +1236,7 @@
           </div>
         </button>
 
+        <div class="ct-drawer-group">Plan</div>
         <button onclick="closeDrawer(); openCalendarModal();" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-slate-50 transition text-left">
           <div class="flex items-center gap-3">
             <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center text-base">📅</span>
@@ -1208,6 +1245,7 @@
           <span class="text-slate-400">›</span>
         </button>
 
+        <div class="ct-drawer-group">Help &amp; Account</div>
         <button onclick="openGuideBookPage()" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-slate-50 transition text-left">
           <div class="flex items-center gap-3">
             <span class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center text-base">📖</span>
@@ -2670,8 +2708,26 @@
       return { streak, doneLatest, pendingAhead, total: avail.length };
     }
 
+    function renderWelcomeCard() {
+      const card = document.getElementById('welcomeCard');
+      if (!card || !currentUser) return;
+      const raw = (document.getElementById('drawerUserName')?.textContent || '').trim() || (currentUser.email || '').split('@')[0] || '';
+      const first = raw.split(/\s+/)[0] || 'there';
+      const h = new Date().getHours();
+      const greet = h < 12 ? 'Good morning' : (h < 17 ? 'Good afternoon' : 'Good evening');
+      document.getElementById('welcomeHi').textContent = greet;
+      document.getElementById('welcomeName').textContent = 'Hi, ' + first + ' 👋';
+      const today = Number(document.getElementById('schedCountToday')?.textContent) || 0;
+      const pend = Number(document.getElementById('schedCountPending')?.textContent) || 0;
+      document.getElementById('welcomeSub').textContent = `${today} test${today === 1 ? '' : 's'} today • ${pend} pending`;
+      const key = (currentUser.email || '').toLowerCase();
+      const st = computeUserTestStreak((usersDataMap[key] && usersDataMap[key].results) || []);
+      document.getElementById('welcomeStreak').textContent = st.streak;
+    }
+
     function renderHomeDashboardWidgets() {
       renderUpcomingScheduleWidget();
+      try { renderWelcomeCard(); } catch (e) {}
       updateNoticeBellDot();
       const allResults = getCombinedResults();
       const myRes = getMyUserData().results || [];
@@ -5038,6 +5094,7 @@
       document.getElementById('fabAddTestBtn').classList.toggle('hidden', !info.canAddTest);
 
       document.getElementById('homeDashboardWidgets').classList.toggle('hidden', !isHomeRoot);
+      document.getElementById('welcomeCard')?.classList.toggle('hidden', !isHomeRoot);
       updateNoticeBellDot();
 
       if (isHomeRoot) {
@@ -5226,7 +5283,7 @@
                 </div>
               </div>
               <h3 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug">${escapeHtml(t.title)}</h3>
-              <div class="text-xs font-semibold text-slate-400 mt-1.5">${metaParts.join(' • ')}</div>
+              <div class="flex flex-wrap gap-1.5 mt-2">${metaParts.map(m => `<span class="ct-meta-chip">${escapeHtml(String(m))}</span>`).join('')}</div>
             </div>
             <div>${actionHtml}</div>
           </div>
