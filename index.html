@@ -361,12 +361,12 @@
     header img { filter: drop-shadow(0 4px 8px rgba(11,60,112,.18)); }
     body ::-webkit-scrollbar-thumb { background: linear-gradient(#94a9c4, #cbd5e1); }
     /* ===== Organized layout (round 3) ===== */
-    #homeView { display: flex; flex-direction: column; gap: 20px; }
+    #homeView:not(.hidden) { display: flex; flex-direction: column; gap: 20px; }
     #homeView > * { margin-top: 0 !important; margin-bottom: 0 !important; }
     #homeDashboardWidgets:not(.hidden) { display: contents; }
     #welcomeCard { order: 0; } #countdownRow { order: 1; } #navHeaderBar { order: 2; }
-    #upcomingScheduleCard { order: 3; } #foldersGrid { order: 4; } #testsGrid { order: 5; }
-    #globalQuestionResults { order: 6; } #emptyWorkspaceState { order: 6; } #progressCard { order: 9; }
+    #foldersGrid { order: 3; } #testsGrid { order: 4; } #globalQuestionResults { order: 5; } #emptyWorkspaceState { order: 5; }
+    #upcomingScheduleCard { order: 6; } #progressCard { order: 9; }
     #welcomeCard.ct-welcome:not(.hidden) { display: flex; }
     .ct-welcome { align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 24px; color: #fff; position: relative; overflow: hidden;
       background: linear-gradient(135deg, #072b52, #0b3c70 55%, #14589f); box-shadow: 0 22px 34px -22px rgba(7,43,82,.9), inset 0 1px 0 rgba(255,255,255,.15); }
