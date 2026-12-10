@@ -330,7 +330,6 @@
     /* Side drawer */
     #sideDrawer { border-radius: 26px 0 0 26px; box-shadow: -24px 0 50px -20px rgba(7,43,82,.55); background: linear-gradient(180deg, #fff 0%, #f4f8fd 100%); }
     #sideDrawerBackdrop { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
-    #sideDrawer button:hover { background: linear-gradient(90deg, #eaf2fb, #fff4e6) !important; }
 
     /* Login screen */
     .login-bg { background:
@@ -385,58 +384,98 @@
     .ct-meta-chip:first-child { background: #e6f0fa; color: #0b3c70; }
     .ct-drawer-group { padding: 12px 10px 4px; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #94a3b8; display: flex; align-items: center; gap: 8px; }
     .ct-drawer-group::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #dbe5f1, transparent); }
-    /* ===== Sidebar (drawer) redesign ===== */
-    #sideDrawer { width: 86vw; max-width: 21rem; border-radius: 28px 0 0 28px; overflow: hidden; background: #f6f9fd; border-left: 0; }
-    .ct-drawer-head { padding: 22px 20px 56px !important; border-radius: 0 0 30px 0; position: relative; overflow: hidden; background: linear-gradient(150deg, #14589f 0%, #0b3c70 55%, #062140 100%); }
-    .ct-drawer-head::before { content: ""; position: absolute; right: -40px; top: -60px; width: 190px; height: 190px; border-radius: 999px; background: radial-gradient(rgba(229,142,38,.55), transparent 68%); }
-    .ct-drawer-head::after { content: ""; position: absolute; inset: 0; opacity: .35; background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.4px); background-size: 15px 15px;
-      -webkit-mask-image: linear-gradient(160deg, transparent 30%, #000); mask-image: linear-gradient(160deg, transparent 30%, #000); pointer-events: none; }
-    .ct-drawer-head > * { position: relative; z-index: 1; }
-    .ct-drawer-head > button[aria-label="Close"] { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.26); border-radius: 12px; backdrop-filter: blur(6px); z-index: 2; }
-    .ct-drawer-head #drawerUserAvatar, .ct-drawer-head #drawerUserInitials { width: 56px; height: 56px; border-radius: 20px; border: 2px solid #e58e26; box-shadow: 0 0 0 4px rgba(229,142,38,.22), 0 12px 20px -10px rgba(0,0,0,.6); }
-    .ct-drawer-head #drawerUserName { font-size: 17px; letter-spacing: -.01em; }
-    .ct-drawer-head #drawerTargetExam { background: linear-gradient(135deg, #e58e26, #f4a944); color: #fff; padding: 3px 10px; border-radius: 999px; box-shadow: 0 6px 12px -6px rgba(229,142,38,.9); }
-    .ct-drawer-stats { position: absolute !important; left: 16px; right: 16px; bottom: -34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; z-index: 3; }
-    .ct-drawer-stats > div { background: #fff; border-radius: 18px; padding: 10px 6px; text-align: center; border: 1px solid #e2e8f0; box-shadow: 0 16px 24px -16px rgba(7,43,82,.7); }
-    .ct-drawer-stats b { display: block; font-size: 18px; line-height: 1.1; font-weight: 800; color: #0b3c70; }
-    .ct-drawer-stats span { font-size: 10px; font-weight: 700; color: #7b8aa0; }
-    .ct-drawer-stats > div:nth-child(2) b { color: #c9731a; }
-    .ct-drawer-stats > div:nth-child(3) b { color: #059669; }
-    #partnerPresenceBox { margin: 46px 14px 0; border-radius: 16px; border: 1px solid #e2e8f0 !important; background: #fff; box-shadow: 0 8px 16px -14px rgba(11,60,112,.6); padding: 10px 12px; }
-    #drawerMenuList { padding: 6px 12px 14px; }
-    #drawerMenuList > button { position: relative; padding: 11px 12px !important; border-radius: 18px !important; background: #fff; border: 1px solid #e8eef6;
-      box-shadow: 0 6px 12px -10px rgba(11,60,112,.5); margin-bottom: 7px; transition: transform .18s ease, box-shadow .2s ease, border-color .2s ease; overflow: hidden; }
-    #drawerMenuList > button:hover { transform: translateX(-3px); border-color: rgba(229,142,38,.55); box-shadow: 0 14px 20px -14px rgba(11,60,112,.55); background: #fff !important; }
-    #drawerMenuList > button::before { content: ""; position: absolute; left: 0; top: 14%; bottom: 14%; width: 4px; border-radius: 0 6px 6px 0; background: linear-gradient(#e58e26, #f4a944); transform: scaleY(0); transition: transform .2s ease; }
-    #drawerMenuList > button:hover::before, #drawerMenuList > button:active::before { transform: scaleY(1); }
-    #drawerMenuList > button .w-9.h-9 { width: 40px; height: 40px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(11,60,112,.06), 0 6px 10px -8px rgba(11,60,112,.5); }
-    #drawerMenuList > button .text-slate-400 { width: 24px; height: 24px; border-radius: 999px; background: #f1f5f9; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #64748b; }
-    #drawerMenuList > button span.rounded-full { width: auto; height: auto; }
-    #drawerMenuList .ct-drawer-group { padding: 14px 6px 8px; margin-top: 2px; }
-    @keyframes ctDrawerIn { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
-    .drawer-open #drawerMenuList > * { animation: ctDrawerIn .38s cubic-bezier(.22,1,.36,1) both; }
-    .drawer-open #drawerMenuList > *:nth-child(2) { animation-delay: .04s; } .drawer-open #drawerMenuList > *:nth-child(3) { animation-delay: .08s; }
-    .drawer-open #drawerMenuList > *:nth-child(4) { animation-delay: .12s; } .drawer-open #drawerMenuList > *:nth-child(5) { animation-delay: .16s; }
-    .drawer-open #drawerMenuList > *:nth-child(n+6) { animation-delay: .2s; }
-    #sideDrawer > .p-4.border-t { background: #fff; border-top: 1px solid #e8eef6; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
-    .ct-logout { border: 1px solid #fecaca; }
-    .ct-drawer-foot { margin-top: 10px; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #a3b1c6; }
-    /* ===== Sidebar tidy-up ===== */
-    .ct-drawer-head { overflow: visible !important; border-radius: 0 0 32px 0; }
-    .ct-drawer-head::before { right: 0; top: 0; width: 150px; height: 150px; border-radius: 0 0 0 150px; background: radial-gradient(circle at 100% 0%, rgba(229,142,38,.5), transparent 70%); }
-    .ct-drawer-head::after { border-radius: 0 0 32px 0; }
-    .ct-drawer-head > .flex { padding-right: 34px; }
-    #drawerMenuList { display: flex; flex-direction: column; gap: 0; padding: 4px 14px 14px; }
-    #drawerMenuList > * { margin: 0 !important; }
-    #drawerMenuList > button { margin-bottom: 6px !important; box-shadow: none !important; border: 1px solid #e8eef6; border-radius: 16px !important; padding: 9px 12px !important; min-height: 56px; }
-    #drawerMenuList > button:hover { transform: none; background: #fff7ec !important; border-color: #f2c98f; }
-    #drawerMenuList > button > .flex:first-child { gap: 12px; min-width: 0; }
-    #drawerMenuList > button .w-9.h-9 { flex-shrink: 0; box-shadow: none; }
-    #drawerMenuList > button .font-bold { font-size: 14px; line-height: 1.2; }
-    #drawerMenuList .ct-drawer-group { padding: 14px 4px 8px; }
-    #drawerMenuList .ct-drawer-group:first-child { padding-top: 6px; }
-    #partnerPresenceBox { margin: 48px 14px 6px !important; }
-    #sideDrawer > .p-4.border-t { padding-top: 12px; }
+    /* ===== Sidebar (clean rebuild) ===== */
+    #sideDrawer { width: 86vw; max-width: 21rem; background: #f3f6fb; border-radius: 28px 0 0 28px; box-shadow: -24px 0 50px -20px rgba(7,43,82,.55); overflow: hidden; }
+    #sideDrawer .sb-head { position: relative; padding: 20px 18px 46px; color: #fff; flex-shrink: 0; overflow: hidden;
+      background: radial-gradient(circle at 100% 0%, rgba(229,142,38,.5), transparent 55%), linear-gradient(150deg, #14589f 0%, #0b3c70 55%, #062140 100%); }
+    #sideDrawer .sb-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 12px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.26); color: #fff; font-size: 14px; }
+    #sideDrawer .sb-user { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding-right: 8px; }
+    #sideDrawer .sb-avatar { width: 56px; height: 56px; flex-shrink: 0; border-radius: 20px; object-fit: cover; border: 2px solid #e58e26; box-shadow: 0 0 0 4px rgba(229,142,38,.22); }
+    #sideDrawer .sb-initials { display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.15); font-size: 19px; font-weight: 800; color: #fcd34d; }
+    #sideDrawer .sb-avatar.hidden { display: none; }
+    #sideDrawer .sb-user-text { min-width: 0; }
+    #sideDrawer .sb-name { font-size: 17px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #sideDrawer .sb-email { font-size: 11.5px; color: rgba(219,234,254,.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    #sideDrawer .sb-exam { display: inline-block; margin-top: 7px; padding: 3px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .04em; background: linear-gradient(135deg, #e58e26, #f4a944); color: #fff; }
+    #sideDrawer .sb-stats { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: -30px 14px 0; flex-shrink: 0; }
+    #sideDrawer .sb-stats > div { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 10px 4px; text-align: center; box-shadow: 0 14px 22px -16px rgba(7,43,82,.7); }
+    #sideDrawer .sb-stats b { display: block; font-size: 18px; line-height: 1.15; font-weight: 800; color: #0b3c70; }
+    #sideDrawer .sb-stats > div:nth-child(2) b { color: #c9731a; }
+    #sideDrawer .sb-stats > div:nth-child(3) b { color: #059669; }
+    #sideDrawer .sb-stats span { font-size: 10px; font-weight: 700; color: #7b8aa0; }
+    #sideDrawer .sb-partner { display: flex; align-items: center; gap: 10px; margin: 12px 14px 0; padding: 10px 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; flex-shrink: 0; }
+    #sideDrawer .sb-partner-text { flex: 1; min-width: 0; }
+    #sideDrawer .sb-partner-name { font-size: 12.5px; font-weight: 800; color: #0b3c70; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #sideDrawer .sb-partner-sub { font-size: 10.5px; font-weight: 600; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #sideDrawer .sb-menu { flex: 1; overflow-y: auto; padding: 4px 14px 14px; }
+    #sideDrawer .sb-group { display: flex; align-items: center; gap: 8px; padding: 14px 4px 7px; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #94a3b8; }
+    #sideDrawer .sb-group::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #dbe5f1, transparent); }
+    #sideDrawer .sb-card { background: #fff; border: 1px solid #e5ecf5; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 18px -16px rgba(11,60,112,.55); }
+    #sideDrawer .sb-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 12px; background: transparent; text-align: left; position: relative; transition: background .15s ease; }
+    #sideDrawer .sb-row + .sb-row { border-top: 1px solid #eef2f8; }
+    #sideDrawer .sb-row:hover, #sideDrawer .sb-row:active { background: #fff7ec; }
+    #sideDrawer .sb-ico { width: 38px; height: 38px; flex-shrink: 0; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    #sideDrawer .sb-label { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; color: #1e293b; line-height: 1.2; }
+    #sideDrawer .sb-chev { flex-shrink: 0; color: #b4c0d2; transition: transform .15s ease, color .15s ease; }
+    #sideDrawer .sb-row:hover .sb-chev { transform: translateX(2px); color: #e58e26; }
+    #sideDrawer .sb-badge { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; }
+    #sideDrawer .sb-badge.hidden { display: none; }
+    #sideDrawer .sb-badge-amber { background: #fef3c7; color: #92400e; }
+    #sideDrawer .sb-badge-green { background: #d1fae5; color: #065f46; }
+    #sideDrawer .sb-dot { width: 9px; height: 9px; border-radius: 999px; background: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.25); }
+    #sideDrawer .sb-foot { flex-shrink: 0; padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid #e8eef6; }
+    #sideDrawer .sb-logout { width: 100%; padding: 12px; border-radius: 14px; background: #fff1f2; border: 1px solid #fecdd3; color: #e11d48; font-size: 14px; font-weight: 800; }
+    #sideDrawer .sb-logout:hover { background: #e11d48; color: #fff; }
+    #sideDrawer .sb-ver { margin-top: 9px; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #a3b1c6; }
+    #sideDrawer .sb-row.hidden, #sideDrawer .sb-initials.hidden { display: none; }
+    @keyframes sbIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+    .drawer-open #sideDrawer .sb-card, .drawer-open #sideDrawer .sb-stats > div, .drawer-open #sideDrawer .sb-partner { animation: sbIn .38s cubic-bezier(.22,1,.36,1) both; }
+    .drawer-open #sideDrawer .sb-card:nth-of-type(2) { animation-delay: .06s; } .drawer-open #sideDrawer .sb-card:nth-of-type(3) { animation-delay: .12s; }
+    /* ===== Sidebar: square, flat list ===== */
+    #sideDrawer { border-radius: 0 !important; }
+    #sideDrawer .sb-head { padding: 18px 18px 22px; border-radius: 0; }
+    #sideDrawer .sb-partner { margin: 0; border-radius: 0; border-width: 0 0 1px 0; padding: 11px 18px; }
+    #sideDrawer .sb-menu { padding: 0; }
+    #sideDrawer .sb-card { border: 0; border-radius: 0; box-shadow: none; background: #fff; }
+    #sideDrawer .sb-row { padding: 13px 18px; }
+    #sideDrawer .sb-foot { border-radius: 0; }
+    #sideDrawer .sb-logout { border-radius: 0; }
+    #sideDrawer .sb-close { border-radius: 0; }
+    #sideDrawer .sb-avatar { border-radius: 16px; }
+    .sb-head, .sb-partner { box-shadow: none; }
+    /* ===== Fixed folder header (back arrow + title) ===== */
+    #navHeaderBar:not(.hidden) { position: sticky; top: var(--hdrH, 64px); z-index: 25; margin: 0 -16px !important; padding: 10px 16px;
+      background: rgba(243,246,251,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; }
+    /* ===== Sidebar close button fix ===== */
+    #sideDrawer .sb-toprow { display: flex; align-items: center; justify-content: space-between; }
+    #sideDrawer .sb-menu-title { font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+    #sideDrawer .sb-close { position: static; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0;
+      border-radius: 0; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); color: #fff; line-height: 0; flex-shrink: 0; }
+    #sideDrawer .sb-close:active { background: rgba(255,255,255,.28); }
+    #sideDrawer .sb-user { margin-top: 14px; }
+    /* ===== Sidebar v3: compact, grouped by use ===== */
+    #sideDrawer .sb-head { padding: 12px 16px 14px; }
+    #sideDrawer .sb-user { margin-top: 8px; gap: 12px; }
+    #sideDrawer .sb-avatar { width: 46px; height: 46px; border-radius: 14px; box-shadow: none; }
+    #sideDrawer .sb-initials { font-size: 16px; }
+    #sideDrawer .sb-name { font-size: 15.5px; }
+    #sideDrawer .sb-exam { margin-top: 5px; padding: 2px 9px; }
+    #sideDrawer .sb-close { width: 34px; height: 34px; }
+    #sideDrawer .sb-partner { padding: 7px 16px; gap: 8px; }
+    #sideDrawer .sb-partner-text { display: flex; align-items: baseline; gap: 6px; overflow: hidden; }
+    #sideDrawer .sb-partner-name, #sideDrawer .sb-partner-sub { display: inline; }
+    #sideDrawer .sb-partner-sub { font-size: 10.5px; }
+    #sideDrawer .sb-card + .sb-card { margin-top: 8px; border-top: 1px solid #e5ecf5; }
+    #sideDrawer .sb-card-minor { background: #f8fafd; }
+    #sideDrawer .sb-row { padding: 15px 18px; }
+    #sideDrawer .sb-row .sb-label { font-size: 15px; }
+    #sideDrawer .sb-row-sm { padding: 10px 18px; }
+    #sideDrawer .sb-row-sm .sb-label { font-size: 13px; font-weight: 600; color: #475569; }
+    #sideDrawer .sb-row-sm .sb-ico { width: 30px; height: 30px; font-size: 14px; border-radius: 10px; }
+    #sideDrawer .sb-foot { padding: 8px 18px calc(10px + env(safe-area-inset-bottom, 0px)); }
+    #sideDrawer .sb-logout { width: auto; padding: 8px 0; border: 0; background: transparent; color: #e11d48; font-size: 13px; text-align: left; display: block; }
+    #sideDrawer .sb-logout:hover { background: transparent; color: #be123c; }
+    #sideDrawer .sb-ver { margin-top: 2px; text-align: left; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 
@@ -808,6 +847,11 @@
         </div>
       </div>
 
+      <div class="sched-pill-track max-w-md mx-auto" role="tablist" aria-label="Results and analysis">
+        <button type="button" onclick="openPastResultsPage()" class="sched-pill-btn active">Past Results</button>
+        <button type="button" onclick="openTestAnalysisPage()" class="sched-pill-btn">Test Analysis</button>
+      </div>
+
       <!-- Head-to-Head Summary Strip -->
       <div id="resultsSummaryStrip" class="grid grid-cols-3 gap-2.5 sm:gap-4">
         <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 text-center shadow-sm">
@@ -883,6 +927,11 @@
         <select id="analysisTestSelect" onchange="renderTestAnalysisPage(this.value)"
           class="w-full sm:w-96 max-w-full py-2 px-3 text-xs sm:text-sm font-bold text-navy bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-navy shadow-sm">
         </select>
+      </div>
+
+      <div class="sched-pill-track max-w-md mx-auto" role="tablist" aria-label="Results and analysis">
+        <button type="button" onclick="openPastResultsPage()" class="sched-pill-btn">Past Results</button>
+        <button type="button" onclick="openTestAnalysisPage()" class="sched-pill-btn active">Test Analysis</button>
       </div>
 
       <!-- Subject-wise Domain Filter Pills -->
@@ -1214,127 +1263,68 @@
   <div id="drawerContainer" class="drawer-closed fixed inset-0 z-50 pointer-events-none">
     <div id="sideDrawerBackdrop" onclick="closeDrawer()" class="absolute inset-0 bg-slate-900/45 backdrop-blur-[1px]"></div>
 
-    <aside id="sideDrawer" class="pointer-events-auto absolute top-0 right-0 h-full w-[82vw] max-w-xs bg-white shadow-2xl flex flex-col border-l border-slate-200">
-      <!-- Profile Header -->
-      <div class="brand-panel-bg ct-drawer-head p-6 text-white relative">
-        <button onclick="closeDrawer()" aria-label="Close"
-          class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-white text-sm">
-          ✕
-        </button>
-        <div class="flex items-center gap-3.5 mt-2">
-          <img id="drawerUserAvatar" src="" alt="" class="w-12 h-12 rounded-2xl border-2 border-brandOrange object-cover hidden" />
-          <div id="drawerUserInitials" class="w-12 h-12 rounded-2xl border-2 border-brandOrange bg-white/15 flex items-center justify-center text-lg font-extrabold text-amber-300">
-            CT
-          </div>
-          <div class="min-w-0">
-            <h3 id="drawerUserName" class="font-extrabold text-base truncate">Candidate</h3>
-            <p id="drawerUserEmail" class="text-xs text-blue-100/80 truncate"></p>
-            <span id="drawerTargetExam" class="inline-block mt-1.5 px-2 py-0.5 rounded bg-white/15 text-[10px] font-bold">APPSC AEE</span>
-          </div>
+    <aside id="sideDrawer" class="pointer-events-auto absolute top-0 right-0 h-full flex flex-col">
+      <!-- Profile Header (compact) -->
+      <div class="sb-head">
+        <div class="sb-toprow">
+          <span class="sb-menu-title">Menu</span>
+          <button type="button" onclick="closeDrawer()" aria-label="Close" class="sb-close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
         </div>
-        <div class="ct-drawer-stats">
-          <div><b id="drawerStatTests">0</b><span>Tests</span></div>
-          <div><b id="drawerStatStreak">0</b><span>🔥 Streak</span></div>
-          <div><b id="drawerStatSyllabus">0%</b><span>Syllabus</span></div>
+        <div class="sb-user">
+          <img id="drawerUserAvatar" src="" alt="" class="sb-avatar hidden" />
+          <div id="drawerUserInitials" class="sb-avatar sb-initials">CT</div>
+          <div class="sb-user-text">
+            <h3 id="drawerUserName" class="sb-name">Candidate</h3>
+            <p id="drawerUserEmail" class="sb-email"></p>
+            <span id="drawerTargetExam" class="sb-exam">APPSC AEE</span>
+          </div>
         </div>
       </div>
 
-      <!-- Partner Live Status Strip -->
-      <div id="partnerPresenceBox" class="px-4 py-2.5 bg-paper border-b border-slate-200/80 flex items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 min-w-0">
-          <span id="partnerPresenceDot" class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0"></span>
-          <div class="min-w-0">
-            <div id="partnerPresenceName" class="font-extrabold text-navy truncate">Partner</div>
-            <div id="partnerPresenceText" class="text-[10px] font-semibold text-slate-400 truncate">Checking status...</div>
-          </div>
+      <!-- Partner status (slim) -->
+      <div id="partnerPresenceBox" class="sb-partner">
+        <span id="partnerPresenceDot" class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0"></span>
+        <div class="sb-partner-text">
+          <span id="partnerPresenceName" class="sb-partner-name">Partner</span>
+          <span id="partnerPresenceText" class="sb-partner-sub">Checking status...</span>
         </div>
         <span id="partnerPresenceBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-200 text-slate-500 shrink-0">Offline</span>
       </div>
 
-      <!-- Menu Options -->
-      <div id="drawerMenuList" class="flex-1 overflow-y-auto p-3 space-y-1.5">
-        <div class="ct-drawer-group">Study</div>
-        <button onclick="openPastResultsPage()" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-slate-50 transition text-left">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-base">🏆</span>
-            <span class="font-bold text-sm text-slate-800">Past Results</span>
-          </div>
-          <span class="text-slate-400">›</span>
-        </button>
-
-        <button onclick="openTestAnalysisPage()" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-slate-50 transition text-left">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-amber-50 text-brandOrange-deep flex items-center justify-center text-base">📊</span>
-            <span class="font-bold text-sm text-slate-800">Test Analysis</span>
-          </div>
-          <span class="text-slate-400">›</span>
-        </button>
-
-        <button onclick="openRevisionPage()" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-slate-50 transition text-left">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-yellow-50 text-amber-600 flex items-center justify-center text-base">⭐</span>
-            <span class="font-bold text-sm text-slate-800">Saved / Revision</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span id="drawerBookmarkCount" class="hidden px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">0</span>
-            <span class="text-slate-400">›</span>
-          </div>
-        </button>
-
-
-        <button onclick="openSyllabusCoveragePage()" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-slate-50 transition text-left">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-base">📚</span>
-            <span class="font-bold text-sm text-slate-800">Syllabus Coverage</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span id="drawerSyllabusPct" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">0%</span>
-            <span class="text-slate-400">›</span>
-          </div>
-        </button>
-
-        <div class="ct-drawer-group">Plan</div>
-        <button onclick="closeDrawer(); openCalendarModal();" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-slate-50 transition text-left">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center text-base">📅</span>
-            <span class="font-bold text-sm text-slate-800">Calendar &amp; Dates</span>
-          </div>
-          <span class="text-slate-400">›</span>
-        </button>
-
-        <div class="ct-drawer-group">Help &amp; Account</div>
-        <button onclick="openGuideBookPage()" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-slate-50 transition text-left">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center text-base">📖</span>
-            <span class="font-bold text-sm text-slate-800">Portal Guide Book</span>
-          </div>
-          <span class="text-slate-400">›</span>
-        </button>
-
-        <button onclick="openProfileSettingsModal()" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-slate-50 transition text-left">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-navy-light text-navy flex items-center justify-center text-base">⚙️</span>
-            <span class="font-bold text-sm text-slate-800">Settings</span>
-          </div>
-          <span class="text-slate-400">›</span>
-        </button>
-
-        <button id="drawerGithubSetupBtn" onclick="openGithubSettingsModal()" class="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-slate-50 transition text-left">
-          <div class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-base">🐙</span>
-            <span class="font-bold text-sm text-slate-800">Connect GitHub</span>
-          </div>
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-        </button>
+      <!-- Menu -->
+      <div id="sbMenu" class="sb-menu">
+        <div class="sb-card">
+          <button type="button" onclick="openPastResultsPage()" class="sb-row">
+            <span class="sb-ico" style="background:#eef2ff;color:#4338ca">🏆</span>
+            <span class="sb-label">Results &amp; Analysis</span><svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <button type="button" onclick="openRevisionPage()" class="sb-row">
+            <span class="sb-ico" style="background:#fefce8;color:#d97706">⭐</span>
+            <span class="sb-label">Saved / Revision</span><span id="drawerBookmarkCount" class="sb-badge sb-badge-amber hidden">0</span><svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <button type="button" onclick="openSyllabusCoveragePage()" class="sb-row">
+            <span class="sb-ico" style="background:#ecfdf5;color:#047857">📚</span>
+            <span class="sb-label">Syllabus Coverage</span><span id="drawerSyllabusPct" class="sb-badge sb-badge-green">0%</span><svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="sb-card sb-card-minor">
+          <button type="button" onclick="openGuideBookPage()" class="sb-row sb-row-sm">
+            <span class="sb-ico" style="background:#f0fdfa;color:#0f766e">📖</span>
+            <span class="sb-label">Portal Guide Book</span><svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+          <button type="button" onclick="openProfileSettingsModal()" class="sb-row sb-row-sm">
+            <span class="sb-ico" style="background:#e6f0fa;color:#0b3c70">⚙️</span>
+            <span class="sb-label">Settings</span><svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
       </div>
 
       <!-- Logout -->
-      <div class="p-4 border-t border-slate-100">
-        <button onclick="handleLogout()"
-          class="ct-logout w-full py-3 rounded-xl bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-extrabold text-sm transition">
-          ⎋ Logout
-        </button>
-        <div class="ct-drawer-foot">CivTrek · Test Series</div>
+      <div class="sb-foot">
+        <button type="button" onclick="if (confirm('Log out of CivTrek?')) handleLogout();" class="sb-logout">⎋ Logout</button>
+        <div class="sb-ver">CivTrek · Test Series</div>
       </div>
     </aside>
   </div>
@@ -5157,6 +5147,7 @@
 
       document.getElementById('homeDashboardWidgets').classList.toggle('hidden', !isHomeRoot);
       document.getElementById('welcomeCard')?.classList.toggle('hidden', !isHomeRoot);
+      document.getElementById('countdownRow')?.classList.toggle('hidden', !isHomeRoot);
       updateNoticeBellDot();
 
       if (isHomeRoot) {
@@ -6678,6 +6669,16 @@
     }
   });
 })();
+
+    // keep the sticky folder bar right under the top header
+    (function () {
+      const hdr = document.querySelector('body > header, header.sticky');
+      if (!hdr) return;
+      const setH = () => document.documentElement.style.setProperty('--hdrH', hdr.offsetHeight + 'px');
+      setH();
+      window.addEventListener('resize', setH);
+      if (window.ResizeObserver) new ResizeObserver(setH).observe(hdr);
+    })();
 </script>
 </body>
 </html>
