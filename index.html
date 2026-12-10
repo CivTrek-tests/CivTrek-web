@@ -519,6 +519,34 @@
     #sideDrawer { height: 100vh; height: 100dvh; max-height: 100dvh; display: flex; flex-direction: column; }
     #sideDrawer .sb-menu { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
     #sideDrawer .sb-foot { flex: 0 0 auto; margin-top: auto; position: relative; z-index: 2; background: #061a33; }
+    /* ===== Sidebar v5: white, uniform boxed rows ===== */
+    #sideDrawer { background: #f3f6fb; border-left: 1px solid #e2e8f0; border-radius: 0 !important; }
+    #sideDrawer .sb-head { background: radial-gradient(circle at 100% 0%, rgba(229,142,38,.5), transparent 55%), linear-gradient(150deg, #14589f 0%, #0b3c70 55%, #062140 100%); border-bottom: 0; padding: 14px 18px 18px; }
+    #sideDrawer .sb-exam { background: linear-gradient(135deg, #e58e26, #f4a944); border: 0; color: #fff; }
+    #sideDrawer .sb-partner { background: #fff; border-bottom: 1px solid #e2e8f0; }
+    #sideDrawer .sb-partner-name { color: #0b3c70; }
+    #sideDrawer .sb-partner-sub { color: #94a3b8; }
+    #sideDrawer .sb-menu { padding: 14px 14px 10px; }
+    #sideDrawer .sb-card { display: flex; flex-direction: column; gap: 10px; background: transparent; border: 0; box-shadow: none; margin: 0 !important; padding: 0 !important; }
+    #sideDrawer .sb-row { margin: 0; width: 100%; padding: 14px; border-radius: 18px; background: #fff; border: 1.5px solid #e5ecf5; color: #1e293b;
+      box-shadow: 0 8px 16px -14px rgba(11,60,112,.6); transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+    #sideDrawer .sb-row::before { display: none; }
+    #sideDrawer .sb-row:hover, #sideDrawer .sb-row:active, #sideDrawer .sb-row.active { background: #fff7ec; border-color: #e58e26; }
+    #sideDrawer .sb-row:active { transform: scale(.985); }
+    #sideDrawer .sb-ico { width: 40px; height: 40px; font-size: 19px; border-radius: 13px; }
+    #sideDrawer .sb-row:nth-child(1) .sb-ico { background: #eef2ff !important; color: #4338ca !important; }
+    #sideDrawer .sb-row:nth-child(2) .sb-ico { background: #fefce8 !important; color: #d97706 !important; }
+    #sideDrawer .sb-row:nth-child(3) .sb-ico { background: #ecfdf5 !important; color: #047857 !important; }
+    #sideDrawer .sb-row:nth-child(4) .sb-ico { background: #f0fdfa !important; color: #0f766e !important; }
+    #sideDrawer .sb-row:nth-child(5) .sb-ico { background: #e6f0fa !important; color: #0b3c70 !important; }
+    #sideDrawer .sb-label { color: #1e293b; font-size: 15px; font-weight: 700; }
+    #sideDrawer .sb-chev { width: 26px; height: 26px; padding: 5px; border-radius: 999px; background: #f1f5f9; color: #64748b; }
+    #sideDrawer .sb-row:hover .sb-chev, #sideDrawer .sb-row.active .sb-chev { background: #e58e26; color: #fff; transform: none; }
+    #sideDrawer .sb-badge-amber { background: #fef3c7; color: #92400e; }
+    #sideDrawer .sb-badge-green { background: #d1fae5; color: #065f46; }
+    #sideDrawer .sb-foot { background: #f3f6fb; border-top: 1px solid #e2e8f0; padding: 6px 0 calc(8px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+    #sideDrawer .sb-logout { display: block; width: 100%; margin: 0; padding: 12px 0; border: 0; border-radius: 0; background: transparent; color: #e11d48; font-size: 16px; font-weight: 800; text-align: center; }
+    #sideDrawer .sb-logout:hover, #sideDrawer .sb-logout:active { background: transparent; color: #be123c; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 
@@ -1352,25 +1380,23 @@
       <!-- Menu -->
       <div id="sbMenu" class="sb-menu">
         <div class="sb-card">
-          <button type="button" onclick="openPastResultsPage()" class="sb-row">
+          <button type="button" onclick="openPastResultsPage()" data-view="results" class="sb-row">
             <span class="sb-ico" style="background:#eef2ff;color:#4338ca">🏆</span>
             <span class="sb-label">Results &amp; Analysis</span><svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
           </button>
-          <button type="button" onclick="openRevisionPage()" class="sb-row">
+          <button type="button" onclick="openRevisionPage()" data-view="revision" class="sb-row">
             <span class="sb-ico" style="background:#fefce8;color:#d97706">⭐</span>
             <span class="sb-label">Saved / Revision</span><span id="drawerBookmarkCount" class="sb-badge sb-badge-amber hidden">0</span><svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
           </button>
-          <button type="button" onclick="openSyllabusCoveragePage()" class="sb-row">
+          <button type="button" onclick="openSyllabusCoveragePage()" data-view="syllabus" class="sb-row">
             <span class="sb-ico" style="background:#ecfdf5;color:#047857">📚</span>
             <span class="sb-label">Syllabus Coverage</span><span id="drawerSyllabusPct" class="sb-badge sb-badge-green">0%</span><svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
           </button>
-        </div>
-        <div class="sb-card sb-card-minor">
-          <button type="button" onclick="openGuideBookPage()" class="sb-row sb-row-sm">
+          <button type="button" onclick="openGuideBookPage()" data-view="guide" class="sb-row">
             <span class="sb-ico" style="background:#f0fdfa;color:#0f766e">📖</span>
             <span class="sb-label">Portal Guide Book</span><svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
           </button>
-          <button type="button" onclick="openProfileSettingsModal()" class="sb-row sb-row-sm">
+          <button type="button" onclick="openProfileSettingsModal()" data-view="settings" class="sb-row">
             <span class="sb-ico" style="background:#e6f0fa;color:#0b3c70">⚙️</span>
             <span class="sb-label">Settings</span><svg class="sb-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
           </button>
@@ -1380,7 +1406,7 @@
       <!-- Logout -->
       <div class="sb-foot">
         <button type="button" onclick="if (confirm('Log out of CivTrek?')) handleLogout();" class="sb-logout">
-          <span class="sb-ico">⎋</span><span class="sb-label">Log out</span>
+          <span>⎋</span> Log out
         </button>
       </div>
     </aside>
@@ -6588,6 +6614,9 @@
       const c = document.getElementById('drawerContainer');
       c.classList.remove('drawer-closed');
       c.classList.add('drawer-open');
+      const map = { results: 'results', analysis: 'results', revision: 'revision', syllabus: 'syllabus', guide: 'guide' };
+      const cur = map[typeof currentView !== 'undefined' ? currentView : ''] || '';
+      document.querySelectorAll('#sbMenu .sb-row').forEach(r => r.classList.toggle('active', !!cur && r.dataset.view === cur));
     };
 
     window.closeDrawer = () => {
